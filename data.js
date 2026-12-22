@@ -788,8 +788,8 @@ window.TRIP = {
     {
       "date": "2026-12-31",
       "label": "Day 3",
-      "title": "Hollywood Museum & Downtown",
-      "area": "Hollywood / Downtown Los Angeles",
+      "title": "Downtown LA & Little Tokyo",
+      "area": "Downtown Los Angeles / Little Tokyo",
       "events": [
         {
           "id": "a26",
@@ -805,47 +805,35 @@ window.TRIP = {
           "id": "a17",
           "start": "9:45 AM",
           "end": "10:00 AM",
-          "title": "Walk to Hollywood Museum",
+          "title": "Walk to Hollywood/Vine Metro",
           "type": "Walk",
           "note": "",
           "maps": [
-            "Hollywood Museum"
-          ],
-          "route": null
-        },
-        {
-          "id": "a18",
-          "start": "10:00 AM",
-          "end": "12:30 PM",
-          "title": "Hollywood Museum",
-          "type": "Definite",
-          "note": "Purchase admission onsite. Regular hours: 10 AM–5 PM; confirm New Year’s Eve hours.",
-          "maps": [
-            "Hollywood Museum"
+            "Hollywood/Vine Metro Station"
           ],
           "route": null
         },
         {
           "id": "a27",
-          "start": "12:30 PM",
-          "end": "1:15 PM",
+          "start": "10:00 AM",
+          "end": "10:45 AM",
           "title": "Metro to Pershing Square",
           "type": "Transit",
-          "note": "Downtown walking route: approximately 2.8 miles / 66 min of walking, excluding stops (Google Maps).",
+          "note": "Downtown walking route: approximately 2.8 miles / 66 min, excluding stops (Google Maps).",
           "maps": [
             "Pershing Square Metro Station"
           ],
           "route": {
             "mode": "Metro",
-            "instruction": "Walk to Hollywood/Highland. Take Metro B Line toward Union Station; exit at Pershing Square (500 S Hill St) toward 5th Street, then walk to the Biltmore.",
+            "instruction": "Walk to Hollywood/Vine. Take Metro B Line toward Union Station; exit at Pershing Square (500 S Hill St) toward 5th Street, then walk to the Biltmore.",
             "eta": "35–45 min",
             "cost": "$3.50"
           }
         },
         {
           "id": "a28",
-          "start": "1:15 PM",
-          "end": "1:30 PM",
+          "start": "10:45 AM",
+          "end": "11:10 AM",
           "title": "Biltmore Hotel",
           "type": "Definite",
           "note": "Ghostbusters filming location; public lobby access subject to hotel policy.",
@@ -855,12 +843,24 @@ window.TRIP = {
           "route": null
         },
         {
+          "id": "a-new-gcm-walk",
+          "start": "11:10 AM",
+          "end": "11:20 AM",
+          "title": "Walk to Grand Central Market",
+          "type": "Walk",
+          "note": "",
+          "maps": [
+            "Grand Central Market"
+          ],
+          "route": null
+        },
+        {
           "id": "a31",
-          "start": "1:30 PM",
-          "end": "2:10 PM",
+          "start": "11:20 AM",
+          "end": "12:00 PM",
           "title": "Grand Central Market / lunch",
           "type": "Meal",
-          "note": "Allow 10 min to walk from the Biltmore; lunch around 1:40 PM.",
+          "note": "Lunch around 11:20 AM; flexible depending on appetite.",
           "maps": [
             "Grand Central Market"
           ],
@@ -868,8 +868,8 @@ window.TRIP = {
         },
         {
           "id": "a32",
-          "start": "2:10 PM",
-          "end": "2:25 PM",
+          "start": "12:00 PM",
+          "end": "12:20 PM",
           "title": "Bradbury Building",
           "type": "Definite",
           "note": "",
@@ -880,8 +880,8 @@ window.TRIP = {
         },
         {
           "id": "a30",
-          "start": "2:25 PM",
-          "end": "2:40 PM",
+          "start": "12:20 PM",
+          "end": "12:40 PM",
           "title": "Angels Flight or walk uphill",
           "type": "Optional",
           "note": "Board at Hill Street and ride uphill to Grand Avenue; walk if preferred.",
@@ -892,11 +892,11 @@ window.TRIP = {
         },
         {
           "id": "a29",
-          "start": "2:40 PM",
-          "end": "3:00 PM",
+          "start": "12:40 PM",
+          "end": "1:10 PM",
           "title": "Grand Avenue / Disney Concert Hall",
           "type": "Definite",
-          "note": "Exterior; optional Bonaventure lobby only if ahead of schedule.",
+          "note": "Exterior; optional Bonaventure lobby if time.",
           "maps": [
             "Walt Disney Concert Hall"
           ],
@@ -904,11 +904,11 @@ window.TRIP = {
         },
         {
           "id": "a33",
-          "start": "3:00 PM",
-          "end": "3:25 PM",
+          "start": "1:10 PM",
+          "end": "1:35 PM",
           "title": "Walk to Square Enix / Little Tokyo",
           "type": "Walk",
-          "note": "Head straight to Square Enix if running behind.",
+          "note": "",
           "maps": [
             "Square Enix Little Tokyo Los Angeles"
           ],
@@ -916,11 +916,11 @@ window.TRIP = {
         },
         {
           "id": "a34",
-          "start": "3:25 PM",
-          "end": "3:50 PM",
+          "start": "1:35 PM",
+          "end": "2:05 PM",
           "title": "Square Enix merchandise shop",
           "type": "Definite",
-          "note": "Closes at 4:00 PM on New Year’s Eve; prioritize if running late. Shop only.",
+          "note": "Closes at 4:00 PM on New Year’s Eve; shop only.",
           "maps": [
             "Square Enix Little Tokyo Los Angeles"
           ],
@@ -928,8 +928,8 @@ window.TRIP = {
         },
         {
           "id": "a36",
-          "start": "3:50 PM",
-          "end": "5:15 PM",
+          "start": "2:05 PM",
+          "end": "3:30 PM",
           "title": "Japanese Village Plaza / Little Tokyo shops",
           "type": "Definite",
           "note": "Verify individual holiday closing times.",
@@ -940,8 +940,8 @@ window.TRIP = {
         },
         {
           "id": "a37",
-          "start": "5:15 PM",
-          "end": "5:35 PM",
+          "start": "3:30 PM",
+          "end": "3:50 PM",
           "title": "Walk toward Olvera Street",
           "type": "Walk",
           "note": "",
@@ -952,8 +952,8 @@ window.TRIP = {
         },
         {
           "id": "a38",
-          "start": "5:35 PM",
-          "end": "6:00 PM",
+          "start": "3:50 PM",
+          "end": "4:25 PM",
           "title": "Olvera Street",
           "type": "Definite",
           "note": "Vendor holiday hours may vary; exterior stroll if shops are closed.",
@@ -964,8 +964,8 @@ window.TRIP = {
         },
         {
           "id": "a39",
-          "start": "6:00 PM",
-          "end": "6:20 PM",
+          "start": "4:25 PM",
+          "end": "4:45 PM",
           "title": "Union Station",
           "type": "Definite",
           "note": "Blade Runner filming location.",
@@ -976,18 +976,18 @@ window.TRIP = {
         },
         {
           "id": "a41",
-          "start": "6:20 PM",
-          "end": "7:20 PM",
+          "start": "4:45 PM",
+          "end": "5:45 PM",
           "title": "Dinner downtown",
           "type": "Meal",
-          "note": "Choose nearby dining; verify New Year’s Eve hours.",
+          "note": "Flexible; verify New Year’s Eve hours.",
           "maps": [],
           "route": null
         },
         {
           "id": "a40",
-          "start": "7:20 PM",
-          "end": "8:20 PM",
+          "start": "5:45 PM",
+          "end": "6:45 PM",
           "title": "Metro to Hollywood",
           "type": "Transit",
           "note": "",
@@ -1001,14 +1001,6 @@ window.TRIP = {
         }
       ],
       "activities": [
-        {
-          "name": "Hollywood Museum",
-          "area": "Hollywood",
-          "priority": "Definite",
-          "hours": "Thu 10 AM–5 PM (regular); verify NYE",
-          "note": "1660 N Highland Ave; $15 adult. Visit 10 AM–12:30 PM; verify New Year’s Eve hours.",
-          "fallback": false
-        },
         {
           "name": "Bradbury Building",
           "area": "Downtown / Little Tokyo",
@@ -1848,8 +1840,8 @@ window.TRIP = {
     {
       "date": "2027-01-02",
       "label": "Day 5",
-      "title": "Warner Bros. & Burbank",
-      "area": "Burbank / Magnolia Park",
+      "title": "Warner Bros., Atomic Records & Hollywood Museum",
+      "area": "Burbank / Magnolia Park / Hollywood",
       "events": [
         {
           "id": "a54",
@@ -1865,9 +1857,9 @@ window.TRIP = {
           "id": "a55",
           "start": "7:45 AM",
           "end": "8:30 AM",
-          "title": "Travel to Warner Bros.",
+          "title": "Hotel to Warner Bros.",
           "type": "Rideshare",
-          "note": "Target arrival 8:30 AM; Wonder Woman statue before or after tour",
+          "note": "Target arrival 8:30 AM; Wonder Woman statue before or after tour.",
           "maps": [
             "Warner Bros Studio Tour Hollywood"
           ],
@@ -1884,7 +1876,7 @@ window.TRIP = {
           "end": "12:00 PM",
           "title": "Warner Bros. Standard",
           "type": "Booked",
-          "note": "Check-in 8:30 AM; tour 9 AM; approx. 3 hours including self-guided time; finish at own pace",
+          "note": "Check-in 8:30 AM; tour 9 AM; approx. 3 hours including self-guided time; finish at own pace.",
           "maps": [
             "Warner Bros Studio Tour Hollywood"
           ],
@@ -1893,81 +1885,75 @@ window.TRIP = {
         {
           "id": "a57",
           "start": "12:00 PM",
-          "end": "12:40 PM",
-          "title": "Travel to Halloween Town",
-          "type": "Rideshare",
-          "note": "Rideshare preferred; walk only if practical. Begin at 2921 W Magnolia Blvd.",
+          "end": "12:35 PM",
+          "title": "Walk to Porto’s",
+          "type": "Walk",
+          "note": "Approx. 32 minutes walking; rideshare fallback if needed.",
           "maps": [
-            "Halloween Town Burbank"
+            "Porto’s Bakery Burbank"
           ],
-          "route": {
-            "mode": "Rideshare preferred / walk fallback",
-            "instruction": "Rideshare preferred; walking fallback is free. Start at Halloween Town, 2921 W Magnolia Blvd, and walk west through the shops.",
-            "eta": "up to 40 min",
-            "cost": "$0–$15"
-          }
+          "route": null
         },
         {
           "id": "a58",
-          "start": "12:40 PM",
+          "start": "12:35 PM",
           "end": "1:10 PM",
-          "title": "Lunch near Magnolia Park",
+          "title": "Lunch at Porto’s",
           "type": "Meal",
-          "note": "Flexible depending on tour finish and travel.",
-          "maps": [],
+          "note": "3614 W Magnolia Blvd; allow extra time for lines if needed.",
+          "maps": [
+            "Porto’s Bakery Burbank"
+          ],
           "route": null
         },
         {
           "id": "a59",
           "start": "1:10 PM",
-          "end": "2:20 PM",
-          "title": "Magnolia Park shops — east to west",
+          "end": "1:50 PM",
+          "title": "Walk to Atomic Records / browse",
           "type": "Definite",
-          "note": "Halloween Town → Blast From the Past → Horror Boodega → Camp Horror; browse as time permits.",
+          "note": "3-minute walk; 3812 W Magnolia Blvd; open 11 AM–5 PM. Other Magnolia shops optional only if time permits.",
           "maps": [
-            "Halloween Town Burbank",
-            "Blast From the Past Burbank",
-            "Horror Boodega Burbank",
-            "Camp Horror Burbank"
-          ],
-          "route": null
-        },
-        {
-          "id": "a60",
-          "start": "2:20 PM",
-          "end": "4:00 PM",
-          "title": "Mystic Museum / Be Kind Video",
-          "type": "Definite",
-          "note": "Mystic Museum walk-in exhibit (allow 60 min; $40 for two) → Be Kind Video → Atomic Records optional if time; continue west.",
-          "maps": [
-            "Mystic Museum Burbank",
-            "Be Kind Video Burbank",
             "Atomic Records Burbank"
           ],
           "route": null
         },
         {
           "id": "a61",
-          "start": "4:00 PM",
-          "end": "4:45 PM",
-          "title": "Return to Hollywood",
+          "start": "1:50 PM",
+          "end": "2:30 PM",
+          "title": "Rideshare to Hollywood Museum",
           "type": "Rideshare",
-          "note": "Pickup near final Magnolia shop",
-          "maps": [],
+          "note": "Leave by 1:50 PM; aim for arrival at 2:30 PM. If running late, shorten browsing.",
+          "maps": [
+            "Hollywood Museum"
+          ],
           "route": {
             "mode": "Rideshare",
-            "instruction": "Request pickup from last visited Magnolia Park shop.",
-            "eta": "up to 45 min",
+            "instruction": "Pickup near Atomic Records; direct to Hollywood Museum, 1660 N Highland Ave. Aim for 2:30 PM arrival.",
+            "eta": "20–40 min",
             "cost": "$15–$25"
           }
         },
         {
+          "id": "a18",
+          "start": "2:30 PM",
+          "end": "5:00 PM",
+          "title": "Hollywood Museum",
+          "type": "Definite",
+          "note": "Purchase admission onsite; regular Saturday 10 AM–5 PM. Allow 2.5 hours; verify holiday weekend hours.",
+          "maps": [
+            "Hollywood Museum"
+          ],
+          "route": null
+        },
+        {
           "id": "a62",
-          "start": "4:45 PM",
+          "start": "5:00 PM",
           "end": "6:00 PM",
-          "title": "Dinner / happy hour",
+          "title": "Dinner / return to hotel",
           "type": "Meal",
-          "note": "Near Hollywood",
+          "note": "Flexible; Hollywood near hotel.",
           "maps": [],
           "route": null
         }
@@ -1984,33 +1970,33 @@ window.TRIP = {
         {
           "name": "Horror Row",
           "area": "Burbank / North Hollywood",
-          "priority": "Definite",
+          "priority": "Optional",
           "hours": "Public exterior / street; daylight recommended; no fixed venue hours",
-          "note": "",
+          "note": "Skip if needed to protect Hollywood Museum time.",
           "fallback": false
         },
         {
           "name": "Mystic Museum",
           "area": "Burbank / North Hollywood",
-          "priority": "Definite",
+          "priority": "Optional",
           "hours": "Sat 10:30 AM–8 PM (listing checked Dec 15)",
-          "note": "3204 W Magnolia Blvd; walk-in exhibit; $40 estimate; holiday exception not established",
+          "note": "3204 W Magnolia Blvd; walk-in exhibit; $40 estimate; holiday exception not established; Skip if needed to protect Hollywood Museum time.",
           "fallback": false
         },
         {
           "name": "Halloween Town",
           "area": "Burbank / North Hollywood",
-          "priority": "Definite",
+          "priority": "Optional",
           "hours": "Sat noon–5 PM (listing checked Dec 15)",
-          "note": "2921 W Magnolia Blvd; seasonal hours may vary",
+          "note": "2921 W Magnolia Blvd; seasonal hours may vary; Skip if needed to protect Hollywood Museum time.",
           "fallback": false
         },
         {
           "name": "Blast From the Past",
           "area": "Burbank / North Hollywood",
-          "priority": "Definite",
+          "priority": "Optional",
           "hours": "Sat 10 AM–7 PM (official regular hours)",
-          "note": "3117 W Magnolia Blvd; checked Dec 15",
+          "note": "3117 W Magnolia Blvd; checked Dec 15; Skip if needed to protect Hollywood Museum time.",
           "fallback": false
         },
         {
@@ -2032,15 +2018,15 @@ window.TRIP = {
         {
           "name": "Be Kind Video",
           "area": "Burbank / North Hollywood",
-          "priority": "Definite",
+          "priority": "Optional",
           "hours": "Sat 11 AM–8 PM (official regular hours)",
-          "note": "3601 1/2 Magnolia Blvd; checked Dec 15",
+          "note": "3601 1/2 Magnolia Blvd; checked Dec 15; Skip if needed to protect Hollywood Museum time.",
           "fallback": false
         },
         {
           "name": "Atomic Records",
           "area": "Burbank / North Hollywood",
-          "priority": "Optional",
+          "priority": "Definite",
           "hours": "Sat 11 AM–5 PM (official regular hours)",
           "note": "3812 W Magnolia Blvd; closed Jan 1, not Jan 2 per published schedule",
           "fallback": false
@@ -2088,17 +2074,17 @@ window.TRIP = {
         {
           "name": "Camp Horror",
           "area": "Burbank / North Hollywood",
-          "priority": "Definite",
+          "priority": "Optional",
           "hours": "Sat 11 AM–8 PM (listing checked Dec 15)",
-          "note": "3200 Magnolia Blvd; next to Mystic",
+          "note": "3200 Magnolia Blvd; next to Mystic; Skip if needed to protect Hollywood Museum time.",
           "fallback": false
         },
         {
           "name": "Horror Boodega",
           "area": "Burbank / North Hollywood",
-          "priority": "Definite",
+          "priority": "Optional",
           "hours": "Sat 11 AM–7 PM (official regular hours)",
-          "note": "3116 W Magnolia Blvd #104; official store hours preferred over tourism listing",
+          "note": "3116 W Magnolia Blvd #104; official store hours preferred over tourism listing; Skip if needed to protect Hollywood Museum time.",
           "fallback": false
         },
         {
@@ -2107,6 +2093,14 @@ window.TRIP = {
           "priority": "Definite",
           "hours": "Outdoor photo stop; access hours unverified",
           "note": "3400 Warner Blvd; photo stop at tour entrance",
+          "fallback": false
+        },
+        {
+          "name": "Hollywood Museum",
+          "area": "Hollywood",
+          "priority": "Definite",
+          "hours": "Sat 10 AM–5 PM (regular); verify holiday weekend",
+          "note": "1660 N Highland Ave; $15 adult. Visit 2:30–5 PM; verify holiday weekend hours.",
           "fallback": false
         }
       ],
@@ -2182,7 +2176,7 @@ window.TRIP = {
           "menu": "",
           "fallback": false,
           "general": false,
-          "note": "3614 W Magnolia Blvd; near Be Kind Video. Convenient afternoon stop."
+          "note": "3614 W Magnolia Blvd; planned lunch after Warner Bros., before Atomic Records."
         },
         {
           "name": "Witch’s Cottage",
