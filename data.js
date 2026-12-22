@@ -164,7 +164,7 @@ window.TRIP = {
           "end": "9:35 AM",
           "title": "Travel to Science Center",
           "type": "Transit",
-          "note": "",
+          "note": "If early, visit the nearby historic palm tree.",
           "maps": [
             "California Science Center"
           ],
@@ -181,7 +181,7 @@ window.TRIP = {
           "end": "10:15 AM",
           "title": "General exhibits",
           "type": "Definite",
-          "note": "",
+          "note": "Science Center hours: 10:00 AM–5:00 PM daily. Box office: 9:30 AM–4:00 PM.",
           "maps": [
             "California Science Center"
           ],
