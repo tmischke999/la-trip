@@ -769,6 +769,16 @@ window.TRIP = {
           "general": false
         },
         {
+          "name": "Roasted Duck by Pa Ord",
+          "area": "Thai Town / East Hollywood",
+          "type": "Dinner — Thai duck",
+          "hours": "Closed Tue; verify other hours",
+          "menu": "",
+          "fallback": false,
+          "general": false,
+          "note": "5136 Hollywood Blvd. Optional dinner after Paramount; different from Pa Ord Noodle."
+        },
+        {
           "name": "Formosa Café",
           "area": "Melrose / West Hollywood",
           "type": "Lunch / dinner",
@@ -1365,6 +1375,46 @@ window.TRIP = {
           "menu": "",
           "fallback": false,
           "general": true
+        },
+        {
+          "name": "Far Bar",
+          "area": "Little Tokyo",
+          "type": "Drinks / dinner",
+          "hours": "Thu 3 PM–midnight regular; verify NYE",
+          "menu": "",
+          "fallback": false,
+          "general": false,
+          "note": "347 E 1st St. Afternoon or evening option."
+        },
+        {
+          "name": "Avenue 26 Tacos (Tacos La 26)",
+          "area": "Little Tokyo",
+          "type": "Snack / lunch — Tacos",
+          "hours": "Verify NYE",
+          "menu": "",
+          "fallback": false,
+          "general": false,
+          "note": "353 S Alameda St. Ask for the potato cooked in taco drippings."
+        },
+        {
+          "name": "KB333 Korean BBQ",
+          "area": "Little Tokyo",
+          "type": "Dinner — All-you-can-eat Korean BBQ",
+          "hours": "11:30 AM–11 PM regular Thu; verify NYE",
+          "menu": "",
+          "fallback": false,
+          "general": false,
+          "note": "333 S Alameda St. Optional Max Karaoke private rooms in same complex afterward; confirm holiday availability."
+        },
+        {
+          "name": "Sonoratown (Downtown)",
+          "area": "Downtown / Fashion District",
+          "type": "Lunch / dinner — Sonoran Mexican",
+          "hours": "11 AM–10 PM regular; verify NYE",
+          "menu": "",
+          "fallback": false,
+          "general": false,
+          "note": "208 E 8th St. Try a chivichanga. Slight detour south of route."
         }
       ]
     },
@@ -1668,6 +1718,16 @@ window.TRIP = {
           "general": false
         },
         {
+          "name": "Soowon Galbi",
+          "area": "Koreatown",
+          "type": "Dinner — Korean BBQ",
+          "hours": "11 AM–10:30 PM regular; verify holiday",
+          "menu": "",
+          "fallback": false,
+          "general": false,
+          "note": "856 S Vermont Ave. Optional private karaoke across the street at K-Zone (865 S Vermont); confirm availability."
+        },
+        {
           "name": "Farmers Market vendors",
           "area": "Museum Row",
           "type": "Lunch",
@@ -1688,11 +1748,12 @@ window.TRIP = {
         {
           "name": "République",
           "area": "Museum Row",
-          "type": "Lunch",
-          "hours": "TBD",
+          "type": "Breakfast / brunch / lunch",
+          "hours": "8 AM–2 PM regular; verify New Year’s Day",
           "menu": "",
           "fallback": false,
-          "general": false
+          "general": false,
+          "note": "624 S La Brea Ave. Optional brunch before Academy Museum."
         },
         {
           "name": "Tom Bergin’s",
@@ -2118,11 +2179,12 @@ window.TRIP = {
         {
           "name": "Porto’s",
           "area": "Burbank / North Hollywood",
-          "type": "Lunch",
-          "hours": "TBD",
+          "type": "Lunch / snack — Bakery",
+          "hours": "6:30 AM–8:30 PM regular; verify",
           "menu": "",
           "fallback": false,
-          "general": false
+          "general": false,
+          "note": "3614 W Magnolia Blvd; near Be Kind Video. Convenient afternoon stop."
         },
         {
           "name": "Witch’s Cottage",
@@ -2970,6 +3032,26 @@ window.TRIP = {
           "general": false
         },
         {
+          "name": "Blu Jam Cafe (Sawtelle)",
+          "area": "Culver / Sawtelle",
+          "type": "Breakfast / brunch",
+          "hours": "Verify",
+          "menu": "",
+          "fallback": true,
+          "general": false,
+          "note": "Fallback only or future visit."
+        },
+        {
+          "name": "Volcano Tea House",
+          "area": "Culver / Sawtelle",
+          "type": "Boba / drinks",
+          "hours": "Verify",
+          "menu": "",
+          "fallback": true,
+          "general": false,
+          "note": "Avocado smoothie with mini boba, taro milk tea. Fallback only or future visit."
+        },
+        {
           "name": "And Destroy",
           "area": "Glassell / Highland / Eagle Rock",
           "type": "Lunch / dinner",
@@ -3049,6 +3131,46 @@ window.TRIP = {
           "menu": "",
           "fallback": false,
           "general": true
+        },
+        {
+          "name": "Saffron & Rose",
+          "area": "Westwood",
+          "type": "Dessert — Persian ice cream",
+          "hours": "Verify",
+          "menu": "",
+          "fallback": true,
+          "general": false,
+          "note": "Saffron pistachio, white rose or Fuji apple. Future Westside visit only."
+        },
+        {
+          "name": "Shamshiri Grill",
+          "area": "Westwood",
+          "type": "Lunch / dinner — Persian",
+          "hours": "Verify",
+          "menu": "",
+          "fallback": true,
+          "general": false,
+          "note": "Try lamb tachin. Future Westside visit only."
+        },
+        {
+          "name": "Café Gratitude",
+          "area": "Venice",
+          "type": "Lunch / dinner — Plant-based",
+          "hours": "Verify",
+          "menu": "",
+          "fallback": true,
+          "general": false,
+          "note": "Future visit only."
+        },
+        {
+          "name": "Father’s Office (Santa Monica)",
+          "area": "Santa Monica",
+          "type": "Lunch / dinner — Burgers",
+          "hours": "Verify",
+          "menu": "",
+          "fallback": true,
+          "general": false,
+          "note": "Separate from Culver City location. Future visit only."
         }
       ]
     },
