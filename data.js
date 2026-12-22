@@ -831,13 +831,13 @@ window.TRIP = {
           "end": "1:15 PM",
           "title": "Metro to Pershing Square",
           "type": "Transit",
-          "note": "",
+          "note": "Downtown walking route: approximately 2.8 miles / 66 min of walking, excluding stops (Google Maps).",
           "maps": [
             "Pershing Square Metro Station"
           ],
           "route": {
             "mode": "Metro",
-            "instruction": "Walk to Hollywood/Highland. Take the Metro B Line toward Union Station; exit Pershing Square toward 5th Street and walk to the Biltmore.",
+            "instruction": "Walk to Hollywood/Highland. Take Metro B Line toward Union Station; exit at Pershing Square (500 S Hill St) toward 5th Street, then walk to the Biltmore.",
             "eta": "35–45 min",
             "cost": "$3.50"
           }
@@ -845,7 +845,7 @@ window.TRIP = {
         {
           "id": "a28",
           "start": "1:15 PM",
-          "end": "1:35 PM",
+          "end": "1:30 PM",
           "title": "Biltmore Hotel",
           "type": "Definite",
           "note": "Ghostbusters filming location; public lobby access subject to hotel policy.",
@@ -855,36 +855,12 @@ window.TRIP = {
           "route": null
         },
         {
-          "id": "a29",
-          "start": "1:35 PM",
-          "end": "2:00 PM",
-          "title": "Grand Avenue / Disney Concert Hall",
-          "type": "Definite",
-          "note": "Optional Bonaventure lobby",
-          "maps": [
-            "Walt Disney Concert Hall"
-          ],
-          "route": null
-        },
-        {
-          "id": "a30",
-          "start": "2:00 PM",
-          "end": "2:15 PM",
-          "title": "Angels Flight or walk downhill",
-          "type": "Optional",
-          "note": "Walk if height concern",
-          "maps": [
-            "Angels Flight Railway"
-          ],
-          "route": null
-        },
-        {
           "id": "a31",
-          "start": "2:15 PM",
-          "end": "2:45 PM",
+          "start": "1:30 PM",
+          "end": "2:10 PM",
           "title": "Grand Central Market / lunch",
           "type": "Meal",
-          "note": "",
+          "note": "Allow 10 min to walk from the Biltmore; lunch around 1:40 PM.",
           "maps": [
             "Grand Central Market"
           ],
@@ -892,8 +868,8 @@ window.TRIP = {
         },
         {
           "id": "a32",
-          "start": "2:45 PM",
-          "end": "3:00 PM",
+          "start": "2:10 PM",
+          "end": "2:25 PM",
           "title": "Bradbury Building",
           "type": "Definite",
           "note": "",
@@ -903,24 +879,48 @@ window.TRIP = {
           "route": null
         },
         {
+          "id": "a30",
+          "start": "2:25 PM",
+          "end": "2:40 PM",
+          "title": "Angels Flight or walk uphill",
+          "type": "Optional",
+          "note": "Board at Hill Street and ride uphill to Grand Avenue; walk if preferred.",
+          "maps": [
+            "Angels Flight Railway"
+          ],
+          "route": null
+        },
+        {
+          "id": "a29",
+          "start": "2:40 PM",
+          "end": "3:00 PM",
+          "title": "Grand Avenue / Disney Concert Hall",
+          "type": "Definite",
+          "note": "Exterior; optional Bonaventure lobby only if ahead of schedule.",
+          "maps": [
+            "Walt Disney Concert Hall"
+          ],
+          "route": null
+        },
+        {
           "id": "a33",
           "start": "3:00 PM",
-          "end": "3:20 PM",
-          "title": "Walk to Little Tokyo",
+          "end": "3:25 PM",
+          "title": "Walk to Square Enix / Little Tokyo",
           "type": "Walk",
-          "note": "",
+          "note": "Head straight to Square Enix if running behind.",
           "maps": [
-            "Little Tokyo Los Angeles"
+            "Square Enix Little Tokyo Los Angeles"
           ],
           "route": null
         },
         {
           "id": "a34",
-          "start": "3:20 PM",
+          "start": "3:25 PM",
           "end": "3:50 PM",
           "title": "Square Enix merchandise shop",
           "type": "Definite",
-          "note": "Closes at 4:00 PM on New Year’s Eve. Prioritize this stop if running late; shop only.",
+          "note": "Closes at 4:00 PM on New Year’s Eve; prioritize if running late. Shop only.",
           "maps": [
             "Square Enix Little Tokyo Los Angeles"
           ],
@@ -929,8 +929,8 @@ window.TRIP = {
         {
           "id": "a36",
           "start": "3:50 PM",
-          "end": "5:00 PM",
-          "title": "Japanese Village Plaza / shops",
+          "end": "5:15 PM",
+          "title": "Japanese Village Plaza / Little Tokyo shops",
           "type": "Definite",
           "note": "Verify individual holiday closing times.",
           "maps": [
@@ -940,8 +940,8 @@ window.TRIP = {
         },
         {
           "id": "a37",
-          "start": "5:00 PM",
-          "end": "5:20 PM",
+          "start": "5:15 PM",
+          "end": "5:35 PM",
           "title": "Walk toward Olvera Street",
           "type": "Walk",
           "note": "",
@@ -952,11 +952,11 @@ window.TRIP = {
         },
         {
           "id": "a38",
-          "start": "5:20 PM",
-          "end": "5:40 PM",
+          "start": "5:35 PM",
+          "end": "6:00 PM",
           "title": "Olvera Street",
           "type": "Definite",
-          "note": "Vendor holiday hours may vary.",
+          "note": "Vendor holiday hours may vary; exterior stroll if shops are closed.",
           "maps": [
             "Olvera Street"
           ],
@@ -964,11 +964,11 @@ window.TRIP = {
         },
         {
           "id": "a39",
-          "start": "5:40 PM",
-          "end": "6:00 PM",
+          "start": "6:00 PM",
+          "end": "6:20 PM",
           "title": "Union Station",
           "type": "Definite",
-          "note": "Blade Runner filming location",
+          "note": "Blade Runner filming location.",
           "maps": [
             "Union Station Los Angeles"
           ],
@@ -976,8 +976,8 @@ window.TRIP = {
         },
         {
           "id": "a41",
-          "start": "6:00 PM",
-          "end": "7:00 PM",
+          "start": "6:20 PM",
+          "end": "7:20 PM",
           "title": "Dinner downtown",
           "type": "Meal",
           "note": "Choose nearby dining; verify New Year’s Eve hours.",
@@ -986,8 +986,8 @@ window.TRIP = {
         },
         {
           "id": "a40",
-          "start": "7:00 PM",
-          "end": "8:00 PM",
+          "start": "7:20 PM",
+          "end": "8:20 PM",
           "title": "Metro to Hollywood",
           "type": "Transit",
           "note": "",
@@ -1046,7 +1046,7 @@ window.TRIP = {
           "area": "Downtown / Little Tokyo",
           "priority": "Definite",
           "hours": "11:30 AM–4 PM (holiday)",
-          "note": "Closes at 4:00 PM on New Year’s Eve. Prioritize this stop if running late; shop only.",
+          "note": "Closes at 4:00 PM on New Year’s Eve; prioritize if running late. Shop only.",
           "fallback": false
         },
         {
@@ -1062,7 +1062,7 @@ window.TRIP = {
           "area": "Downtown / Little Tokyo",
           "priority": "Optional",
           "hours": "6:45 AM–10 PM regular",
-          "note": "",
+          "note": "Ride uphill from Hill Street; walking alternative.",
           "fallback": false
         },
         {
