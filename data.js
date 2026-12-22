@@ -500,36 +500,22 @@ window.TRIP = {
           "route": null
         },
         {
-          "id": "a17",
-          "start": "9:45 AM",
-          "end": "10:00 AM",
-          "title": "Walk to Hollywood Museum",
-          "type": "Walk",
-          "note": "",
-          "maps": [
-            "Hollywood Museum"
-          ],
-          "route": null
-        },
-        {
-          "id": "a18",
-          "start": "10:00 AM",
-          "end": "11:15 AM",
-          "title": "Hollywood Museum",
-          "type": "Definite",
-          "note": "",
-          "maps": [
-            "Hollywood Museum"
-          ],
+          "id": "a-relaxed-paramount",
+          "start": "9:30 AM",
+          "end": "11:00 AM",
+          "title": "Relaxed morning / optional Hollywood browsing",
+          "type": "Flexible",
+          "note": "Explore nearby Hollywood shops at your own pace.",
+          "maps": [],
           "route": null
         },
         {
           "id": "a19",
-          "start": "11:15 AM",
+          "start": "11:00 AM",
           "end": "11:45 AM",
-          "title": "Quick lunch / grab-and-go",
+          "title": "Lunch",
           "type": "Meal",
-          "note": "",
+          "note": "Eat before leaving for Paramount.",
           "maps": [],
           "route": null
         },
@@ -611,14 +597,6 @@ window.TRIP = {
         }
       ],
       "activities": [
-        {
-          "name": "Hollywood Museum",
-          "area": "Hollywood",
-          "priority": "Definite",
-          "hours": "Wed 10 AM–5 PM (published regular hours)",
-          "note": "1660 N Highland Ave; $15 adult; holiday exception not published in source",
-          "fallback": false
-        },
         {
           "name": "Museum of Death",
           "area": "Hollywood",
@@ -810,23 +788,47 @@ window.TRIP = {
     {
       "date": "2026-12-31",
       "label": "Day 3",
-      "title": "Downtown & Little Tokyo",
-      "area": "Downtown Los Angeles",
+      "title": "Hollywood Museum & Downtown",
+      "area": "Hollywood / Downtown Los Angeles",
       "events": [
         {
           "id": "a26",
           "start": "7:30 AM",
-          "end": "8:15 AM",
-          "title": "Breakfast in Hollywood",
+          "end": "9:45 AM",
+          "title": "Breakfast / relaxed morning",
           "type": "Meal",
           "note": "",
           "maps": [],
           "route": null
         },
         {
+          "id": "a17",
+          "start": "9:45 AM",
+          "end": "10:00 AM",
+          "title": "Walk to Hollywood Museum",
+          "type": "Walk",
+          "note": "",
+          "maps": [
+            "Hollywood Museum"
+          ],
+          "route": null
+        },
+        {
+          "id": "a18",
+          "start": "10:00 AM",
+          "end": "12:30 PM",
+          "title": "Hollywood Museum",
+          "type": "Definite",
+          "note": "Purchase admission onsite. Regular hours: 10 AM–5 PM; confirm New Year’s Eve hours.",
+          "maps": [
+            "Hollywood Museum"
+          ],
+          "route": null
+        },
+        {
           "id": "a27",
-          "start": "8:15 AM",
-          "end": "9:00 AM",
+          "start": "12:30 PM",
+          "end": "1:15 PM",
           "title": "Metro to Pershing Square",
           "type": "Transit",
           "note": "",
@@ -835,18 +837,18 @@ window.TRIP = {
           ],
           "route": {
             "mode": "Metro",
-            "instruction": "Metro B Line toward Union Station from Hollywood/Vine. Exit Pershing Square toward 5th Street; walk to the Biltmore.",
+            "instruction": "Walk to Hollywood/Highland. Take the Metro B Line toward Union Station; exit Pershing Square toward 5th Street and walk to the Biltmore.",
             "eta": "35–45 min",
             "cost": "$3.50"
           }
         },
         {
           "id": "a28",
-          "start": "9:00 AM",
-          "end": "9:30 AM",
+          "start": "1:15 PM",
+          "end": "1:35 PM",
           "title": "Biltmore Hotel",
           "type": "Definite",
-          "note": "Ghostbusters filming location; public lobby access subject to Hollywood policy",
+          "note": "Ghostbusters filming location; public lobby access subject to hotel policy.",
           "maps": [
             "Millennium Biltmore Los Angeles"
           ],
@@ -854,8 +856,8 @@ window.TRIP = {
         },
         {
           "id": "a29",
-          "start": "9:30 AM",
-          "end": "10:15 AM",
+          "start": "1:35 PM",
+          "end": "2:00 PM",
           "title": "Grand Avenue / Disney Concert Hall",
           "type": "Definite",
           "note": "Optional Bonaventure lobby",
@@ -866,8 +868,8 @@ window.TRIP = {
         },
         {
           "id": "a30",
-          "start": "10:15 AM",
-          "end": "10:30 AM",
+          "start": "2:00 PM",
+          "end": "2:15 PM",
           "title": "Angels Flight or walk downhill",
           "type": "Optional",
           "note": "Walk if height concern",
@@ -878,9 +880,9 @@ window.TRIP = {
         },
         {
           "id": "a31",
-          "start": "10:30 AM",
-          "end": "11:00 AM",
-          "title": "Grand Central Market",
+          "start": "2:15 PM",
+          "end": "2:45 PM",
+          "title": "Grand Central Market / lunch",
           "type": "Meal",
           "note": "",
           "maps": [
@@ -890,8 +892,8 @@ window.TRIP = {
         },
         {
           "id": "a32",
-          "start": "11:00 AM",
-          "end": "11:20 AM",
+          "start": "2:45 PM",
+          "end": "3:00 PM",
           "title": "Bradbury Building",
           "type": "Definite",
           "note": "",
@@ -902,8 +904,8 @@ window.TRIP = {
         },
         {
           "id": "a33",
-          "start": "11:20 AM",
-          "end": "11:40 AM",
+          "start": "3:00 PM",
+          "end": "3:20 PM",
           "title": "Walk to Little Tokyo",
           "type": "Walk",
           "note": "",
@@ -914,35 +916,23 @@ window.TRIP = {
         },
         {
           "id": "a34",
-          "start": "11:40 AM",
-          "end": "12:10 PM",
+          "start": "3:20 PM",
+          "end": "3:50 PM",
           "title": "Square Enix merchandise shop",
           "type": "Definite",
-          "note": "Shop only",
+          "note": "Closes at 4:00 PM on New Year’s Eve. Prioritize this stop if running late; shop only.",
           "maps": [
             "Square Enix Little Tokyo Los Angeles"
           ],
           "route": null
         },
         {
-          "id": "a35",
-          "start": "12:10 PM",
-          "end": "1:00 PM",
-          "title": "Little Tokyo lunch",
-          "type": "Meal",
-          "note": "",
-          "maps": [
-            "Japanese Village Plaza"
-          ],
-          "route": null
-        },
-        {
           "id": "a36",
-          "start": "1:00 PM",
-          "end": "2:15 PM",
+          "start": "3:50 PM",
+          "end": "5:00 PM",
           "title": "Japanese Village Plaza / shops",
           "type": "Definite",
-          "note": "",
+          "note": "Verify individual holiday closing times.",
           "maps": [
             "Japanese Village Plaza"
           ],
@@ -950,8 +940,8 @@ window.TRIP = {
         },
         {
           "id": "a37",
-          "start": "2:15 PM",
-          "end": "2:35 PM",
+          "start": "5:00 PM",
+          "end": "5:20 PM",
           "title": "Walk toward Olvera Street",
           "type": "Walk",
           "note": "",
@@ -962,11 +952,11 @@ window.TRIP = {
         },
         {
           "id": "a38",
-          "start": "2:35 PM",
-          "end": "3:15 PM",
+          "start": "5:20 PM",
+          "end": "5:40 PM",
           "title": "Olvera Street",
           "type": "Definite",
-          "note": "",
+          "note": "Vendor holiday hours may vary.",
           "maps": [
             "Olvera Street"
           ],
@@ -974,8 +964,8 @@ window.TRIP = {
         },
         {
           "id": "a39",
-          "start": "3:15 PM",
-          "end": "3:45 PM",
+          "start": "5:40 PM",
+          "end": "6:00 PM",
           "title": "Union Station",
           "type": "Definite",
           "note": "Blade Runner filming location",
@@ -985,32 +975,40 @@ window.TRIP = {
           "route": null
         },
         {
+          "id": "a41",
+          "start": "6:00 PM",
+          "end": "7:00 PM",
+          "title": "Dinner downtown",
+          "type": "Meal",
+          "note": "Choose nearby dining; verify New Year’s Eve hours.",
+          "maps": [],
+          "route": null
+        },
+        {
           "id": "a40",
-          "start": "3:45 PM",
-          "end": "4:45 PM",
+          "start": "7:00 PM",
+          "end": "8:00 PM",
           "title": "Metro to Hollywood",
           "type": "Transit",
           "note": "",
           "maps": [],
           "route": {
             "mode": "Metro",
-            "instruction": "Metro B Line toward North Hollywood from Union Station. Exit Hollywood/Vine and walk.",
+            "instruction": "Walk to Union Station. Take Metro B Line toward North Hollywood; exit Hollywood/Vine and walk.",
             "eta": "45–60 min",
             "cost": "$3.50"
           }
-        },
-        {
-          "id": "a41",
-          "start": "4:45 PM",
-          "end": "6:00 PM",
-          "title": "Dinner / happy hour",
-          "type": "Meal",
-          "note": "",
-          "maps": [],
-          "route": null
         }
       ],
       "activities": [
+        {
+          "name": "Hollywood Museum",
+          "area": "Hollywood",
+          "priority": "Definite",
+          "hours": "Thu 10 AM–5 PM (regular); verify NYE",
+          "note": "1660 N Highland Ave; $15 adult. Visit 10 AM–12:30 PM; verify New Year’s Eve hours.",
+          "fallback": false
+        },
         {
           "name": "Bradbury Building",
           "area": "Downtown / Little Tokyo",
@@ -1048,7 +1046,7 @@ window.TRIP = {
           "area": "Downtown / Little Tokyo",
           "priority": "Definite",
           "hours": "11:30 AM–4 PM (holiday)",
-          "note": "",
+          "note": "Closes at 4:00 PM on New Year’s Eve. Prioritize this stop if running late; shop only.",
           "fallback": false
         },
         {
