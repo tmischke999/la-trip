@@ -22,7 +22,7 @@ window.TRIP = {
           "end": "4:30 PM",
           "title": "Amoeba Music",
           "type": "Definite",
-          "note": "Walk; regular 11–8",
+          "note": "Within walking distance. Regular hours: 11 AM–8 PM.",
           "maps": [
             "Amoeba Music Hollywood"
           ],
@@ -539,7 +539,7 @@ window.TRIP = {
           "end": "12:15 PM",
           "title": "Ride to Paramount",
           "type": "Rideshare",
-          "note": "Target 12:15 PM; required 12:30 PM",
+          "note": "Target arrival at the Paramount Studio Tour entrance by 12:15 PM. Check-in required by 12:30 PM.",
           "maps": [
             "Paramount Pictures Studio Tour"
           ],
@@ -556,7 +556,7 @@ window.TRIP = {
           "end": "1:00 PM",
           "title": "Check-in",
           "type": "Definite",
-          "note": "ID both",
+          "note": "ID required",
           "maps": [
             "Paramount Pictures Studio Tour"
           ],
@@ -1440,7 +1440,7 @@ window.TRIP = {
           "end": "10:00 AM",
           "title": "Relaxed morning / coffee",
           "type": "Flexible",
-          "note": "No Hollywood landmarks today; moved to Jan 4.",
+          "note": "Enjoy a relaxed morning in Hollywood before heading to Museum Row.",
           "maps": [],
           "route": null
         },
@@ -1527,7 +1527,7 @@ window.TRIP = {
           "end": "2:00 PM",
           "title": "Lunch",
           "type": "Meal",
-          "note": "Fanny’s optional",
+          "note": "Optional lunch at Fanny’s, the Academy Museum’s on-site restaurant and café.",
           "maps": [],
           "route": null
         },
@@ -1958,7 +1958,7 @@ window.TRIP = {
           "maps": [],
           "route": {
             "mode": "Rideshare",
-            "instruction": "Request pickup from last visited Magnolia Park shop; no backtracking.",
+            "instruction": "Request pickup from last visited Magnolia Park shop.",
             "eta": "up to 45 min",
             "cost": "$15–$25"
           }
@@ -2381,7 +2381,7 @@ window.TRIP = {
           "end": "6:15 PM",
           "title": "Travel to Scum and Villainy",
           "type": "Metro",
-          "note": "Direct to dinner; rideshare fallback",
+          "note": "Take the Metro directly to Scum and Villainy Cantina for dinner. Use rideshare if transit delays are excessive.",
           "maps": [
             "Scum and Villainy Cantina"
           ],
@@ -2634,7 +2634,7 @@ window.TRIP = {
           "end": "2:00 PM",
           "title": "Prepare for taping",
           "type": "Flexible",
-          "note": "Bring IDs and ticket; review dress code, bag and phone policy privately.",
+          "note": "Bring IDs and ticket; review dress code, bag and phone policy.",
           "maps": [],
           "route": null
         },
@@ -2685,7 +2685,7 @@ window.TRIP = {
           "end": "7:30 PM",
           "title": "Dinner / pack",
           "type": "Meal",
-          "note": "Dinner and pack after taping.",
+          "note": "Have dinner after the Jimmy Kimmel taping, then return to the hotel to pack for tomorrow’s departure.",
           "maps": [],
           "route": {
             "mode": "Walk",
