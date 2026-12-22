@@ -170,9 +170,9 @@ window.TRIP = {
           ],
           "route": {
             "mode": "Metro",
-            "instruction": "50",
-            "eta": "65–3.5 min",
-            "cost": "$3.5–2 for two"
+            "instruction": "Walk to Hollywood/Vine. Take Metro B Line toward Union Station; transfer at 7th St/Metro Center to E Line toward Santa Monica. Exit Expo Park/USC and walk.",
+            "eta": "50–65 min",
+            "cost": "$3.50"
           }
         },
         {
@@ -221,9 +221,9 @@ window.TRIP = {
           ],
           "route": {
             "mode": "Rideshare",
-            "instruction": "40",
-            "eta": "55–25 min",
-            "cost": "$40–1 for two"
+            "instruction": "Direct rideshare to Griffith Observatory.",
+            "eta": "40–55 min",
+            "cost": "$25–$40"
           }
         },
         {
@@ -271,10 +271,10 @@ window.TRIP = {
           "note": "",
           "maps": [],
           "route": {
-            "mode": "Metro / DASH",
-            "instruction": "40",
-            "eta": "60–4.2 min",
-            "cost": "$4.2–2 for two"
+            "mode": "Metro + DASH shuttle",
+            "instruction": "Take the DASH Observatory shuttle to Vermont/Sunset; transfer to Metro B Line toward North Hollywood. Exit Hollywood/Vine and walk.",
+            "eta": "40–60 min",
+            "cost": "$4.20"
           }
         },
         {
@@ -546,8 +546,8 @@ window.TRIP = {
           "route": {
             "mode": "Rideshare",
             "instruction": "Designated tour entrance; depart 11:45 AM, target arrival 12:15 PM, required 12:30 PM.",
-            "eta": "30–12 min",
-            "cost": "$20–1 for two"
+            "eta": "up to 30 min",
+            "cost": "$12–$20"
           }
         },
         {
@@ -584,9 +584,9 @@ window.TRIP = {
           "maps": [],
           "route": {
             "mode": "Rideshare",
-            "instruction": "Direct return to Hollywood; Larry Edmunds moved to Jan 4.",
-            "eta": "35–12 min",
-            "cost": "$20–1 for two"
+            "instruction": "Direct return to Hollywood.",
+            "eta": "up to 35 min",
+            "cost": "$12–$20"
           }
         },
         {
@@ -835,9 +835,9 @@ window.TRIP = {
           ],
           "route": {
             "mode": "Metro",
-            "instruction": "35",
-            "eta": "45–3.5 min",
-            "cost": "$3.5–1 for two"
+            "instruction": "Metro B Line toward Union Station from Hollywood/Vine. Exit Pershing Square toward 5th Street; walk to the Biltmore.",
+            "eta": "35–45 min",
+            "cost": "$3.50"
           }
         },
         {
@@ -994,9 +994,9 @@ window.TRIP = {
           "maps": [],
           "route": {
             "mode": "Metro",
-            "instruction": "45",
-            "eta": "60–3.5 min",
-            "cost": "$3.5–1 for two"
+            "instruction": "Metro B Line toward North Hollywood from Union Station. Exit Hollywood/Vine and walk.",
+            "eta": "45–60 min",
+            "cost": "$3.50"
           }
         },
         {
@@ -1456,9 +1456,9 @@ window.TRIP = {
           ],
           "route": {
             "mode": "Rideshare",
-            "instruction": "Direct to Museum Row / Academy Museum; pickup curb TBD; Roddenberry Lane via Fairfax.",
-            "eta": "45–15 min",
-            "cost": "$25–1 for two"
+            "instruction": "Direct to Museum Row / Academy Museum; drop near Roddenberry Lane via Fairfax. Confirm pickup and drop-off in rideshare app.",
+            "eta": "up to 45 min",
+            "cost": "$15–$25"
           }
         },
         {
@@ -1553,9 +1553,9 @@ window.TRIP = {
           "maps": [],
           "route": {
             "mode": "Rideshare",
-            "instruction": "25",
-            "eta": "35–15 min",
-            "cost": "$25–1 for two"
+            "instruction": "Pickup near Roddenberry Lane; verify curb location in rideshare app.",
+            "eta": "25–35 min",
+            "cost": "$15–$25"
           }
         },
         {
@@ -1875,9 +1875,9 @@ window.TRIP = {
           ],
           "route": {
             "mode": "Rideshare",
-            "instruction": "25",
-            "eta": "45–15 min",
-            "cost": "$25–1 for two"
+            "instruction": "Direct to Warner Bros. Studio Tour entrance; target arrival 8:30 AM.",
+            "eta": "25–45 min",
+            "cost": "$15–$25"
           }
         },
         {
@@ -1904,9 +1904,9 @@ window.TRIP = {
           ],
           "route": {
             "mode": "Rideshare preferred / walk fallback",
-            "instruction": "Start at east end of Magnolia shops; walk west in sequence toward Be Kind Video; Atomic Records optional.",
-            "eta": "40–0 min",
-            "cost": "$15–1 for two"
+            "instruction": "Rideshare preferred; walking fallback is free. Start at Halloween Town, 2921 W Magnolia Blvd, and walk west through the shops.",
+            "eta": "up to 40 min",
+            "cost": "$0–$15"
           }
         },
         {
@@ -1958,9 +1958,9 @@ window.TRIP = {
           "maps": [],
           "route": {
             "mode": "Rideshare",
-            "instruction": "Request pickup from last visited shop; no backtracking.",
-            "eta": "45–15 min",
-            "cost": "$25–1 for two"
+            "instruction": "Request pickup from last visited Magnolia Park shop; no backtracking.",
+            "eta": "up to 45 min",
+            "cost": "$15–$25"
           }
         },
         {
@@ -2323,10 +2323,10 @@ window.TRIP = {
             "Natural History Museum Los Angeles"
           ],
           "route": {
-            "mode": "Metro B + E",
-            "instruction": "50",
-            "eta": "65–3.5 min",
-            "cost": "$3.5–2 for two"
+            "mode": "Metro B + E Lines",
+            "instruction": "Metro B Line toward Union Station; transfer at 7th St/Metro Center to E Line toward Santa Monica. Exit Expo Park/USC and walk.",
+            "eta": "50–65 min",
+            "cost": "$3.50"
           }
         },
         {
@@ -2386,10 +2386,10 @@ window.TRIP = {
             "Scum and Villainy Cantina"
           ],
           "route": {
-            "mode": "Metro E + B",
-            "instruction": "55",
-            "eta": "75–3.5 min",
-            "cost": "$3.5–2 for two"
+            "mode": "Metro E + B Lines",
+            "instruction": "Walk to Expo Park/USC. Take Metro E Line toward Atlantic; transfer at 7th St/Metro Center to B Line toward North Hollywood. Exit Hollywood/Vine and walk.",
+            "eta": "55–75 min",
+            "cost": "$3.50"
           }
         },
         {
@@ -2650,9 +2650,9 @@ window.TRIP = {
           ],
           "route": {
             "mode": "Walk",
-            "instruction": "",
-            "eta": "30–0 min",
-            "cost": "$0–0 for two"
+            "instruction": "Walk to the El Capitan Esplanade between Ghirardelli and Cafe Bravo Express; depart by 2 PM.",
+            "eta": "up to 30 min",
+            "cost": "$0"
           }
         },
         {
@@ -2689,9 +2689,9 @@ window.TRIP = {
           "maps": [],
           "route": {
             "mode": "Walk",
-            "instruction": "",
-            "eta": "Up to 0 min",
-            "cost": "$0–0 for two"
+            "instruction": "Walking time varies depending on dinner location.",
+            "eta": "",
+            "cost": "$0"
           }
         }
       ],
