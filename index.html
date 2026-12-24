@@ -4,9 +4,10 @@
 <header class="top"><div class="top-inner"><div><p class="eyebrow">LOS ANGELES</p><h1>Our LA trip</h1><p class="subtitle">Dec 28 – Jan 5 · All times Pacific</p></div><button id="today" class="today">Today</button></div></header>
 <nav id="days" class="days" aria-label="Choose trip day"></nav>
 <main id="main">
-<section class="day-heading"><div><p id="day-meta" class="eyebrow"></p><h2 id="day-title"></h2><p id="area" class="muted"></p></div><div id="progress" class="progress"></div></section>
+<section class="day-heading"><div><p id="day-meta" class="eyebrow"></p><h2 id="day-title"></h2><p id="area" class="muted"></p></div><div id="progress" class="progress" aria-live="polite"></div></section>
 <div class="tabs" role="tablist" aria-label="Day information"><button role="tab" id="tab-plan" data-tab="plan" aria-controls="content" aria-selected="true">Itinerary</button><button role="tab" id="tab-places" data-tab="places" aria-controls="content" aria-selected="false">Places</button><button role="tab" id="tab-food" data-tab="food" aria-controls="content" aria-selected="false">Food</button></div>
+<p id="save-status" class="save-status" role="status" hidden></p>
 <section id="content" role="tabpanel" aria-labelledby="tab-plan"></section>
-<footer><p id="offline-status" aria-live="polite">Checking offline availability…</p><p>Times and hours are planning estimates. Check live conditions and venue hours on the day.</p><button id="reset" class="text-button">Reset this day's checkmarks</button></footer>
+<footer><p id="offline-status" aria-live="polite">Checking offline availability…</p><p>Times and hours are planning estimates. Check live conditions and venue hours on the day.</p><button id="reset" class="text-button">Reset this day’s progress</button></footer>
 </main><script src="data.js"></script><script src="app.js"></script>
 </body></html>

@@ -4,3 +4,48 @@
 /* Photo banner: keep the sign visible above the title on narrow displays. */
 .top{background-color:#172d31;background-image:linear-gradient(0deg,rgba(10,27,31,.90) 0%,rgba(10,27,31,.39) 45%,rgba(10,27,31,.04) 84%),url("hollywood-sign.png");background-position:center,center 46%;background-size:cover;min-height:220px;display:flex;align-items:flex-end;text-shadow:0 1px 4px #122629; padding-bottom:22px}.top-inner{width:100%;margin:0 auto}.today{text-shadow:none}.top .subtitle{color:#fff}.top .eyebrow{color:#f6d6a7}
 @media(max-width:600px){.top{min-height:184px;background-position:center,86% 46%;padding-top:65px;padding-bottom:17px}.top h1{font-size:32px}.top-inner{align-items:flex-end}.top .subtitle{font-size:13px}}
+
+/* Trip execution: pending cards remain expanded; resolved cards collapse in place. */
+.progress{display:flex;flex-direction:column;gap:2px;white-space:normal;flex:none;line-height:1.35;text-align:right}
+.progress-count{font-weight:750}
+.progress-detail{font-size:11px;font-weight:500;color:var(--muted)}
+.progress[hidden],.save-status[hidden]{display:none!important}
+.save-status{color:#713f12;background:#fff3d9;border:1px solid #e6c28c;border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:13px;overflow-wrap:anywhere}
+.event{--event-time-width:78px;grid-template-columns:var(--event-time-width) minmax(0,1fr);align-items:start}
+.event .event-body{min-width:0}
+.event-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.event-action{border:1px solid #c4d2cc;border-radius:9px;font-size:13px;font-weight:750;min-height:44px;padding:8px 14px;background:#fff;color:var(--ink);flex:0 1 auto;text-align:center}
+.event-action-complete{background:var(--teal);border-color:var(--teal);color:white}
+.event-action-skip{background:#fff8e9;border-color:#e2c48c;color:#775012}
+.event-action-pending{color:var(--teal)}
+.event-completed,.event-skipped{display:block;padding:0;background:#fafbf8;box-shadow:none}
+.event-skipped{background:#fbf9f4;border-color:#e5dfd0}
+.event-details>summary{list-style:none}
+.event-details>summary::-webkit-details-marker{display:none}
+.event-summary{display:grid;grid-template-columns:var(--event-time-width) minmax(0,1fr) 12px;align-items:center;gap:12px;padding:12px;min-height:62px;cursor:pointer;border-radius:12px}
+.event-identity{min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.event-title{font-size:15px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.event-status{display:inline-block;white-space:nowrap;font-size:11px;font-weight:750;border-radius:5px;padding:2px 7px;line-height:1.4}
+.event-status-completed{background:#d9efe3;color:#16523f}
+.event-status-skipped{background:#f7e6ca;color:#775012}
+.event-chevron{display:block;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-top:-4px}
+.event-details[open] .event-chevron{transform:rotate(225deg);margin-top:4px}
+.event-expanded{border-top:1px solid var(--line);padding:12px 12px 14px calc(var(--event-time-width) + 24px)}
+.event-expanded .event-body{min-width:0}
+@media(min-width:650px){
+  .event{--event-time-width:100px}
+  .event-completed,.event-skipped{padding:0}
+  .event-summary{padding:14px 17px}
+  .event-expanded{padding-left:calc(var(--event-time-width) + 29px)}
+}
+@media(max-width:450px){
+  .day-heading{flex-wrap:wrap;gap:10px}
+  .progress{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 8px;text-align:left}
+}
+@media(max-width:360px){
+  .event{--event-time-width:61px}
+  .event-summary{gap:7px;padding:10px 8px}
+  .event-completed,.event-skipped{padding:0}
+  .event-expanded{padding:10px 8px 12px}
+  .event-action{padding:8px 10px}
+}
