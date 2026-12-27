@@ -16,7 +16,7 @@ test('migrates the accepted v1 envelope without losing any statuses or legacy da
   const state=make(storage);
   assert.equal(state.getStatus('a1'),'completed');assert.equal(state.getStatus('a2'),'skipped');
   assert.equal(state.getStatus('a3'),'pending');assert.equal(storage.getItem(LEGACY_KEY),legacy);
-  assert.deepEqual(read(storage),{schemaVersion:2,eventStatuses:{a1:'completed',a2:'skipped'},addedActivities:[]});
+  assert.deepEqual(read(storage),{schemaVersion:3,eventStatuses:{a1:'completed',a2:'skipped'},addedActivities:[],restaurants:[]});
 });
 test('upgrade keeps v1 bytes intact on a failed migration write and retries after mutation',()=>{
   const old=JSON.stringify({schemaVersion:1,eventStatuses:{a1:'completed'}});
@@ -24,7 +24,7 @@ test('upgrade keeps v1 bytes intact on a failed migration write and retries afte
   const state=make(storage);assert.equal(state.getStatus('a1'),'completed');
   assert.equal(storage.getItem(STORAGE_KEY),old);assert.match(state.getWarning(),/could not be saved/);
   storage.failWrites=false;const id=state.addActivity(date,draft('Extra'));
-  assert.equal(read(storage).schemaVersion,2);assert.equal(state.getActivity(id).title,'Extra');
+  assert.equal(read(storage).schemaVersion,3);assert.equal(state.getActivity(id).title,'Extra');
   assert.equal(read(storage).eventStatuses.a1,'completed');
 });
 test('adds uniquely identified flexible and timed activities to the intended date only',()=>{
@@ -170,7 +170,7 @@ test('UI recognizes already scheduled optional stops without creating duplicate 
   p.querySelector('.place-add').click();assert.equal(addedRows(app).length,0);
   assert.equal(app.id('tab-plan').getAttribute('aria-selected'),'true');
 });
-test('UI visible alternatives may be added, but food cards remain browse-only',()=>{
+test('UI visible alternatives may be added, but food cards do not expose place activity controls',()=>{
   const app=browser(new MemoryStorage(),'#day-7');app.id('tab-places').click();
   const p=findPlace(app,'Santa Monica Pier');assert.equal(p.querySelector('.place-add').textContent,'Add to day');
   p.querySelector('.place-add').click();assert.equal(app.id('activity-location').value,'Santa Monica Pier Santa Monica');form(app);

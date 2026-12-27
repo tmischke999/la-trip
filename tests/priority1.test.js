@@ -9,7 +9,7 @@ const {MemoryStorage,browser}=require('./helpers.js');
 const makeStore=storage=>createStore(()=>storage);
 const eventList=(...ids)=>ids.map(id=>({id}));
 const stored=storage=>JSON.parse(storage.getItem(STORAGE_KEY));
-const expectedState=eventStatuses=>({schemaVersion:2,eventStatuses,addedActivities:[]});
+const expectedState=eventStatuses=>({schemaVersion:3,eventStatuses,addedActivities:[],restaurants:[]});
 test('new state defaults to pending, and counts statuses separately',()=>{
   const storage=new MemoryStorage(),state=makeStore(storage);
   assert.equal(state.getStatus('a1'),'pending');
@@ -63,7 +63,7 @@ test('malformed legacy data is preserved; new status changes persist with migrat
   assert.match(state.getWarning(),/Old checkmarks/);
 });
 test('malformed or unsupported current state is not overwritten',()=>{
-  for(const raw of ['bad json','null','[]','{"schemaVersion":3,"eventStatuses":{},"addedActivities":[]}','{"schemaVersion":1,"eventStatuses":{"a1":"bogus"}}']){
+  for(const raw of ['bad json','null','[]','{"schemaVersion":4,"eventStatuses":{},"addedActivities":[],"restaurants":[]}','{"schemaVersion":1,"eventStatuses":{"a1":"bogus"}}']){
     const storage=new MemoryStorage({[STORAGE_KEY]:raw}),state=makeStore(storage);
     assert.match(state.getWarning(),/session-only/);
     assert.equal(state.setStatus('a1','completed'),false);
@@ -172,7 +172,7 @@ test('all nine itinerary day lengths unchanged and planned data is not mutated',
 });
 test('service worker uses a new cache version and precache paths exist',()=>{
   const root=path.join(__dirname,'..'),sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
-  assert.match(sw,/CACHE='la-trip-v9'/);
+  assert.match(sw,/CACHE='la-trip-v11'/);
   const list=sw.match(/const ASSETS=(\[.*?\]);/)[1];
   const assets=JSON.parse(list.replaceAll("'",'"'));
   for(const asset of assets)assert.ok(fs.existsSync(path.resolve(root,asset)),asset);

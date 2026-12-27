@@ -4,7 +4,7 @@ const TripExecution = (() => {
   'use strict';
   const STORAGE_KEY = 'la-trip-execution-v1';
   const LEGACY_KEY = 'la-trip-checkmarks-v1';
-  const VERSION = 2;
+  const VERSION = 3;
   const resolved = new Set(['completed', 'skipped']);
   const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
@@ -41,6 +41,36 @@ const TripExecution = (() => {
       return {id:a.id,date:a.date,source:a.source,sourceKey:a.sourceKey,...activityFields(a)};
     });
   }
+  const mealTypes=['Breakfast','Lunch','Dinner','Snack','Drinks','Other'];
+  const mealFor = e => e.type==='Meal'||e.id==='a2'||e.id==='a70'
+    ? (['Breakfast','Lunch','Dinner','Snack'].find(m=>e.title.toLowerCase().includes(m.toLowerCase()))||(e.id==='a70'?'Dinner':'Other')) : null;
+  function restaurantFields(input,meal,extra){
+    if(!mealTypes.includes(meal))throw new Error('Choose a meal type.');
+    if(typeof input.name!=='string'||!input.name.trim())throw new Error('Enter a restaurant name.');
+    const f=activityFields({title:input.name,location:input.location,note:input.note,start:extra?input.start:'',end:''});
+    return {meal,name:f.title,location:f.location,note:f.note,start:f.start};
+  }
+  function readRestaurants(input){
+    if(!Array.isArray(input))throw new Error('Invalid restaurant records');
+    const seen=new Set();
+    return input.map(r=>{
+      if(!record(r)||typeof r.id!=='string'||!r.id||seen.has(r.id)||typeof r.extra!=='boolean'||!validDate(r.date)
+        ||(r.extra&&!/^restaurant-[a-zA-Z0-9-]+$/.test(r.id))||(!r.extra&&!/^a[0-9]+$/.test(r.id)))
+        throw new Error('Invalid restaurant record');
+      seen.add(r.id);
+      return {id:r.id,date:r.date,extra:r.extra,...restaurantFields(r,r.meal,r.extra)};
+    });
+  }
+  function applyRestaurant(e,r){
+    const originalPlan=e.title!==r.meal||e.note?[e.title,e.note].filter(Boolean).join(' · '):'';
+    return {...e,title:r.meal+' — '+r.name,type:'Meal',note:r.note,
+      maps:[r.location?r.name+' '+r.location:r.name],route:null,restaurant:true,restaurantExtra:false,
+      restaurantName:r.name,restaurantLocation:r.location,meal:r.meal,originalPlan};
+  }
+  function restaurantEvent(r){
+    return {id:r.id,date:r.date,title:r.meal+' — '+r.name,start:r.start,end:'',note:r.note,
+      location:r.location?r.name+' '+r.location:r.name,source:'restaurant',restaurant:r};
+  }
   const toDisplayTime = time => {
     if(!time)return '';
     const [h,m]=time.split(':').map(Number);
@@ -51,15 +81,20 @@ const TripExecution = (() => {
     return m?(Number(m[1])%12+(m[3]==='PM'?12:0))*60+Number(m[2]):null;
   };
   const addedMinutes = time => time?Number(time.slice(0,2))*60+Number(time.slice(3)):null;
-  function mergeDay(day,activities){
+  function mergeDay(day,activities,restaurants=[]){
     // Preserve the original event order. Timed additions are inserted after any
     // equal-time original events; flexible additions go after the original plan.
-    const result=day.events.slice();
+    const result=day.events.map(e=>{
+      const r=restaurants.find(r=>!r.extra&&r.date===day.date&&r.id===e.id);
+      return r?applyRestaurant(e,r):e;
+    });
+    activities=[...activities,...restaurants.filter(r=>r.extra&&r.date===day.date).map(restaurantEvent)];
     const timed=activities.filter(a=>a.date===day.date&&a.start).sort((a,b)=>a.start.localeCompare(b.start));
     const flexible=activities.filter(a=>a.date===day.date&&!a.start);
     const asEvent=a=>({id:a.id,title:a.title,start:toDisplayTime(a.start),end:toDisplayTime(a.end),
-      type:a.source==='place'?'Added place':'Added activity',note:a.note,
-      maps:a.location?[a.location]:[],route:null,added:true});
+      type:a.source==='restaurant'?'Meal':a.source==='place'?'Added place':'Added activity',note:a.note,
+      maps:a.location?[a.location]:[],route:null,added:true,
+      ...(a.restaurant?{restaurant:true,restaurantExtra:true,restaurantName:a.restaurant.name,restaurantLocation:a.restaurant.location,meal:a.restaurant.meal}:{})});
     for(const a of timed){
       const min=addedMinutes(a.start);
       const i=result.findIndex(e=>{const time=plannedMinutes(e.start);return time!==null&&time>min;});
@@ -69,9 +104,20 @@ const TripExecution = (() => {
     return result;
   }
 
+  // One validator for persisted progress and explicit backup restores.
+  function decodeState(parsed){
+    if (!record(parsed) || ![1,2,VERSION].includes(parsed.schemaVersion) || !record(parsed.eventStatuses) ||
+        Object.entries(parsed.eventStatuses).some(([id,status])=>!id||!resolved.has(status)))
+      throw new Error('Unsupported or invalid trip progress format.');
+    return {schemaVersion:VERSION,eventStatuses:Object.assign(Object.create(null),parsed.eventStatuses),
+      addedActivities:parsed.schemaVersion===1?[]:readActivities(parsed.addedActivities),
+      restaurants:parsed.schemaVersion<3?[]:readRestaurants(parsed.restaurants)};
+  }
+
   function createStore(getStorage) {
     let statuses = Object.create(null);
     let activities = [];
+    let restaurants = [];
     let warning = '';
     let blocked = false;
     let legacyWarning = '';
@@ -79,7 +125,7 @@ const TripExecution = (() => {
     function save() {
       if (blocked) return false;
       try {
-        getStorage().setItem(STORAGE_KEY, JSON.stringify({schemaVersion: VERSION, eventStatuses: statuses, addedActivities: activities}));
+        getStorage().setItem(STORAGE_KEY, JSON.stringify({schemaVersion: VERSION, eventStatuses: statuses, addedActivities: activities, restaurants}));
         warning = legacyWarning;
         return true;
       } catch {
@@ -92,15 +138,9 @@ const TripExecution = (() => {
       const storage = getStorage();
       const saved = storage.getItem(STORAGE_KEY);
       if (saved !== null) {
-        const parsed = JSON.parse(saved);
-        if (!record(parsed) || ![1,VERSION].includes(parsed.schemaVersion) || !record(parsed.eventStatuses) ||
-            Object.entries(parsed.eventStatuses).some(([id, status]) => !id || !resolved.has(status))) {
-          throw new Error('Unsupported or invalid trip progress format');
-        }
-        const loaded=parsed.schemaVersion===1?[]:readActivities(parsed.addedActivities);
-        statuses = Object.assign(Object.create(null), parsed.eventStatuses);
-        activities=loaded;
-        if(parsed.schemaVersion===1)save();
+        const parsed=JSON.parse(saved),loaded=decodeState(parsed);
+        statuses=loaded.eventStatuses;activities=loaded.addedActivities;restaurants=loaded.restaurants;
+        if(parsed.schemaVersion<VERSION)save();
       } else {
         // Migrate only if no new-format record exists. Never delete or change legacy data.
         const legacy = storage.getItem(LEGACY_KEY);
@@ -175,12 +215,58 @@ const TripExecution = (() => {
         delete statuses[id];
         return save();
       },
-      eventsForDay(day) { return mergeDay(day,activities); },
+      getRestaurants(date) { return restaurants.filter(r=>date===undefined||r.date===date).map(r=>({...r})); },
+      getRestaurant(id) { const r=restaurants.find(r=>r.id===id);return r?{...r}:null; },
+      setMealRestaurant(day,id,input) {
+        const event=day.events.find(e=>e.id===id),meal=event&&mealFor(event);
+        if(!validDate(day.date)||!meal)throw new Error('Choose a meal on this day.');
+        const fields=restaurantFields(input,meal,false);
+        const r={id,date:day.date,extra:false,...fields};
+        const i=restaurants.findIndex(r=>r.id===id);
+        if(i<0)restaurants.push(r);else restaurants[i]=r;
+        save();return id;
+      },
+      addRestaurant(day,input) {
+        if(!validDate(day.date))throw new Error('Choose a valid day.');
+        const fields=restaurantFields(input,input.meal,true);
+        let id;
+        do {
+          const token=typeof globalThis.crypto?.randomUUID==='function'
+            ?globalThis.crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+          id='restaurant-'+token;
+        }while(restaurants.some(r=>r.id===id)||Object.hasOwn(statuses,id));
+        restaurants.push({id,date:day.date,extra:true,...fields});save();return id;
+      },
+      editRestaurant(day,id,input) {
+        const i=restaurants.findIndex(r=>r.id===id&&r.date===day.date);
+        if(i<0)throw new Error('Restaurant no longer exists.');
+        const r=restaurants[i];
+        restaurants[i]={...r,...restaurantFields(input,r.extra?input.meal:r.meal,r.extra)};
+        return save();
+      },
+      removeRestaurant(day,id) {
+        const i=restaurants.findIndex(r=>r.id===id&&r.date===day.date);
+        if(i<0)return false;
+        if(restaurants[i].extra)delete statuses[id];
+        restaurants.splice(i,1);return save();
+      },
+      eventsForDay(day) { return mergeDay(day,activities,restaurants); },
+      exportState() {
+        if(blocked)throw new Error('Existing progress cannot be read. Restore a valid backup before exporting.');
+        return JSON.parse(JSON.stringify({schemaVersion:VERSION,eventStatuses:statuses,addedActivities:activities,restaurants}));
+      },
+      restoreState(input) {
+        const next=decodeState(input);
+        // Persist before replacing the live state. A failed write must not change it.
+        getStorage().setItem(STORAGE_KEY,JSON.stringify(next));
+        statuses=next.eventStatuses;activities=next.addedActivities;restaurants=next.restaurants;
+        blocked=false;warning='';legacyWarning='';
+      },
       getWarning() { return warning; }
     };
   }
 
-  return Object.freeze({createStore, STORAGE_KEY, LEGACY_KEY, placeKey, mergeDay});
+  return Object.freeze({createStore, STORAGE_KEY, LEGACY_KEY, placeKey, mergeDay, mealFor, decodeState});
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = TripExecution;
@@ -190,6 +276,7 @@ if (typeof window !== 'undefined') (() => {
   const {days,alternatives}=window.TRIP, $=s=>document.querySelector(s);
   const execution=TripExecution.createStore(()=>window.localStorage);
   let current=0,tab='plan',editor=null;
+  let memories=null,memoryActivity='';
   const pacificDate=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const today=()=>{const value=pacificDate();const i=days.findIndex(d=>d.date===value);return i>=0?i:(value>days.at(-1).date?days.length-1:0)};
   const dateLabel=(iso,short=false)=>new Intl.DateTimeFormat('en-US',{timeZone:'UTC',weekday:short?undefined:'long',month:short?'short':'long',day:'numeric'}).format(new Date(iso+'T12:00:00Z'));
@@ -220,7 +307,7 @@ if (typeof window !== 'undefined') (() => {
     updateWarning();
   };
   function renderDays(){const nav=$('#days');nav.replaceChildren();days.forEach((d,i)=>{const b=el('button','day',d.label);b.append(el('small','',dateLabel(d.date,true)));b.setAttribute('aria-current',String(i===current));b.onclick=()=>select(i);nav.append(b)});nav.children[current]?.scrollIntoView({inline:'center',block:'nearest',behavior:'instant'})}
-  function select(i){current=i;tab='plan';editor=null;const d=days[i];$('#day-meta').textContent=d.label.toUpperCase()+' · '+dateLabel(d.date);$('#day-title').textContent=d.title;$('#area').textContent=d.area;renderDays();render();window.scrollTo({top:0,behavior:'instant'});try{history.replaceState(null,'','#day-'+i)}catch{}}
+  function select(i){current=i;tab='plan';editor=null;memoryActivity='';const d=days[i];$('#day-meta').textContent=d.label.toUpperCase()+' · '+dateLabel(d.date);$('#day-title').textContent=d.title;$('#area').textContent=d.area;renderDays();render();window.scrollTo({top:0,behavior:'instant'});try{history.replaceState(null,'','#day-'+i)}catch{}}
   function eventTime(e){
     const time=el('span','time',e.start||'Flexible');
     if(e.end)time.append(el('small','',e.end));
@@ -231,7 +318,9 @@ if (typeof window !== 'undefined') (() => {
     if(includeTitle)body.append(el('h3','',e.title));
     body.append(badge(e.type));
     if(e.note)body.append(el('p','note',e.note));
-    if(e.added&&e.maps.length)body.append(el('p','note activity-location',e.maps[0]));
+    if(e.restaurant&&e.restaurantLocation)body.append(el('p','note activity-location',e.restaurantLocation));
+    else if(e.added&&!e.restaurant&&e.maps.length)body.append(el('p','note activity-location',e.maps[0]));
+    if(e.originalPlan)body.append(el('p','note original-plan','Original plan: '+e.originalPlan));
     if(e.maps.length){
       const maps=el('div','maplinks');
       e.maps.forEach(m=>maps.append(link(m,'Los Angeles County, CA',e.maps.length>1?m:'Open map')));
@@ -266,9 +355,9 @@ if (typeof window !== 'undefined') (() => {
   }
   function openEditor(value){
     editor=value;tab='plan';render();
-    const form=$('#activity-form');
+    const form=$('#activity-form')||$('#restaurant-form');
     form?.scrollIntoView({block:'start',behavior:'instant'});
-    $('#activity-title')?.focus({preventScroll:true});
+    ($('#activity-title')||$('#restaurant-name'))?.focus({preventScroll:true});
   }
   function showItinerary(id){
     editor=null;tab='plan';render();focusEvent(id);
@@ -328,8 +417,82 @@ if (typeof window !== 'undefined') (() => {
     };
     return form;
   }
+  function restaurantEditor(){
+    const day=days[current],editing=editor.restaurantId?execution.getRestaurant(editor.restaurantId):null;
+    const source=editor.food;
+    const form=el('form','activity-form');form.id='restaurant-form';
+    form.append(el('h3','activity-form-title',editing?'Edit restaurant':'Add restaurant to '+day.label));
+    const initial=editing||{name:source?.name||'',location:source?.area||'',note:'',meal:'Snack',start:''};
+    function field(label,id,tag,value,type,max,required=false){
+      const wrap=el('div','activity-field'),lab=el('label','',label),control=el(tag,'activity-input');
+      control.id='restaurant-'+id;lab.htmlFor=control.id;
+      if(type)control.type=type;
+      if(max)control.maxLength=max;
+      if(required)control.required=true;
+      if(tag!=='select')control.value=value||'';
+      if(tag==='textarea')control.rows=2;
+      wrap.append(lab,control);return {wrap,control};
+    }
+    const name=field('Restaurant name','name','input',initial.name,'text',120,true);
+    const target=field('Itinerary meal','target','select','',null,0,true);
+    const selectOption=(control,value,label)=>{const o=el('option','',label);o.value=value;control.append(o);};
+    selectOption(target.control,'','Choose a meal or extra stop');
+    day.events.filter(e=>TripExecution.mealFor(e)).forEach(e=>{
+      const existing=execution.getRestaurant(e.id);
+      selectOption(target.control,e.id,e.title+(e.start?' · '+e.start:'')+(existing?' — '+existing.name:''));
+    });
+    selectOption(target.control,'extra','Extra meal / snack / drinks');
+    target.control.value=editing?(editing.extra?'extra':editing.id):(editor.mealId||'');
+    if(editing)target.control.disabled=true;
+    const meal=field('Meal type','meal','select','',null,0);
+    ['Breakfast','Lunch','Dinner','Snack','Drinks','Other'].forEach(m=>selectOption(meal.control,m,m));meal.control.value=initial.meal||'Snack';
+    const start=field('Start time (optional)','start','input',initial.start,'time');
+    const extra=el('div','restaurant-extra activity-times');extra.append(meal.wrap,start.wrap);
+    const updateExtra=()=>{extra.hidden=target.control.value!=='extra';};
+    target.control.onchange=updateExtra;updateExtra();
+    const location=field('Area / address (optional)','location','input',initial.location,'text',200);
+    const note=field('Notes (optional)','note','textarea',initial.note,null,1500);
+    const error=el('p','activity-error');error.setAttribute('role','alert');error.hidden=true;
+    const actions=el('div','event-actions'),submit=el('button','event-action event-action-complete',editing?'Save changes':'Add restaurant');
+    submit.type='submit';
+    actions.append(submit,smallAction('Cancel','event-action-pending','Cancel restaurant changes',()=>{
+      const previous=editor.returnTab,focusId=editor.restaurantId||editor.mealId;
+      editor=null;tab=previous;render();if(focusId&&previous==='plan')focusEvent(focusId);
+      else if(previous==='food')$('#add-restaurant')?.focus({preventScroll:true});
+    }));
+    form.append(name.wrap,target.wrap,extra,location.wrap,note.wrap,error,actions);
+    form.onsubmit=event=>{
+      event.preventDefault();
+      const input={name:name.control.value,location:location.control.value,note:note.control.value,meal:meal.control.value,start:start.control.value};
+      let id;
+      try{
+        if(editing){execution.editRestaurant(day,editing.id,input);id=editing.id;}
+        else if(target.control.value==='extra')id=execution.addRestaurant(day,input);
+        else{
+          if(!target.control.value)throw new Error('Choose a meal or extra stop.');
+          const existing=execution.getRestaurant(target.control.value);
+          if(existing&&!confirm('Replace '+existing.name+' with '+input.name+' for this meal?'))return;
+          id=execution.setMealRestaurant(day,target.control.value,input);
+        }
+      }catch(err){error.textContent=err.message;error.hidden=false;return;}
+      showItinerary(id);
+    };
+    return form;
+  }
+  function appendRestaurantActions(body,e){
+    if(!e.restaurant&&!TripExecution.mealFor(e))return;
+    const actions=el('div','activity-manage');
+    actions.append(smallAction(e.restaurant?'Edit restaurant':'Set restaurant','restaurant-edit',e.restaurant?'Edit restaurant for '+e.title:'Set restaurant for '+e.title,
+      ()=>openEditor(e.restaurant?{kind:'restaurant',restaurantId:e.id,returnTab:'plan'}:{kind:'restaurant',mealId:e.id,returnTab:'plan'})));
+    if(e.restaurant)actions.append(smallAction('Remove restaurant','event-action-remove','Remove restaurant for '+e.title,()=>{
+      if(confirm(e.restaurantExtra?'Remove this restaurant stop and its progress?':'Remove restaurant selection? The original meal and status will remain.')){
+        execution.removeRestaurant(days[current],e.id);editor=null;render();focusEvent(e.id);
+      }
+    }));
+    body.append(actions);
+  }
   function appendActivityActions(body,e){
-    if(!e.added)return;
+    if(!e.added||e.restaurant)return;
     const actions=el('div','activity-manage');
     actions.append(
       smallAction('Edit','event-action-pending','Edit '+e.title,()=>openEditor({editId:e.id,returnTab:'plan'})),
@@ -367,7 +530,7 @@ if (typeof window !== 'undefined') (() => {
     if(status==='pending'){
       const body=eventContent(e,true);
       actions.append(action('Complete','completed','Mark completed:'),action('Skip','skipped','Skip:'));
-      body.append(actions);appendActivityActions(body,e);
+      body.append(actions);appendActivityActions(body,e);appendRestaurantActions(body,e);
       row.append(eventTime(e),body);
     }else{
       const details=el('details','event-details');
@@ -380,7 +543,8 @@ if (typeof window !== 'undefined') (() => {
       actions.append(action('Undo','pending','Return to pending:'),status==='completed'
         ?action('Skip instead','skipped','Change to skipped:')
         :action('Complete instead','completed','Change to completed:'));
-      body.append(actions);appendActivityActions(body,e);
+      body.append(actions);appendActivityActions(body,e);appendRestaurantActions(body,e);
+      if(memories&&status==='completed')body.append(smallAction('Add memory','memory-event','Add memory for '+e.title,()=>{memoryActivity=e.title;tab='memories';editor=null;render();}));
       const expanded=el('div','event-expanded');
       expanded.append(body);
       details.append(summary,expanded);
@@ -390,7 +554,7 @@ if (typeof window !== 'undefined') (() => {
   }
   function plan(d){
     const out=document.createDocumentFragment();
-    if(editor)out.append(activityEditor());
+    if(editor)out.append(editor.kind==='restaurant'?restaurantEditor():activityEditor());
     else{
       const bar=el('div','activity-toolbar');
       const add=smallAction('+ Add activity','activity-add','Add spontaneous activity',()=>openEditor({returnTab:'plan'}));
@@ -407,7 +571,14 @@ if (typeof window !== 'undefined') (() => {
     if(p.hours&&p.hours!=='TBD')body.append(el('p','note',p.hours));
     if(p.note)body.append(el('p','note',p.note));
     if(food&&p.menu){const a=el('a','maplink','Menu ↗');a.href=p.menu;a.target='_blank';a.rel='noopener noreferrer';body.append(a);}
-    if(food){row.append(body,link(p.name,p.area+' Los Angeles County CA'));return row;}
+    if(food){
+      const actions=el('div','place-actions');
+      actions.append(link(p.name,p.area+' Los Angeles County CA'),
+        smallAction('Add to meal','restaurant-add','Add '+p.name+' to itinerary',()=>openEditor({kind:'restaurant',food:p,returnTab:'food'})));
+      const selected=execution.getRestaurants(days[current].date).filter(r=>r.name.toLowerCase()===p.name.toLowerCase());
+      if(selected.length)body.append(el('p','note restaurant-selected',selected.map(r=>r.meal+(execution.getStatus(r.id)==='completed'?' · Visited':execution.getStatus(r.id)==='skipped'?' · Skipped':' · Selected')).join(' | ')));
+      row.append(body,actions);return row;
+    }
     const actions=el('div','place-actions');
     actions.append(link(p.name,p.area+' Los Angeles County CA'));
     // Only optional places and the already-visible alternatives can be added here.
@@ -476,6 +647,7 @@ if (typeof window !== 'undefined') (() => {
   }
   function render(){
     const d=days[current],panel=$('#content');panel.replaceChildren();$('#progress').hidden=tab!=='plan';$('#reset').hidden=tab!=='plan'||!!editor;updateProgress();document.querySelectorAll('[role=tab]').forEach(b=>{b.setAttribute('aria-selected',String(b.dataset.tab===tab));if(b.dataset.tab===tab)panel.setAttribute('aria-labelledby',b.id)});if(tab==='plan'){panel.append(plan(d));return}
+    if(tab==='memories'&&memories){memories.render(panel,d,memoryActivity);memoryActivity='';return;}
     if(tab==='places'){
       panel.append(el('p','intro','Places grouped by area in the order of the day. Optional stops are not necessarily walkable; check the route and opening hours.'));
       panel.append(groupAreas(d.activities.filter(p=>!p.fallback)));
@@ -484,6 +656,9 @@ if (typeof window !== 'undefined') (() => {
       if(current===7){panel.append(groupAreas(alternatives.filter(p=>!(/Not scheduled/.test(p.note||''))),false,'Unscheduled alternative'))}
       if(!d.activities.length&&current!==7)panel.append(el('div','empty','No additional stops planned.'));return
     }
+    const foodBar=el('div','activity-toolbar');
+    const addRestaurant=smallAction('+ Add restaurant','activity-add','Add an unlisted restaurant',()=>openEditor({kind:'restaurant',returnTab:'food'}));
+    addRestaurant.id='add-restaurant';foodBar.append(addRestaurant);panel.append(foodBar);
     panel.append(el('p','intro','Food options grouped by the areas you will visit. Hours may vary; these are suggestions, not reservations.'));
     const local=d.food.filter(p=>!p.general&&!p.fallback);
     // Reuse the existing Exposition Park recommendations on the Science Center day.
@@ -493,7 +668,10 @@ if (typeof window !== 'undefined') (() => {
     panel.append(groupAreas(d.food.filter(p=>p.general&&!p.fallback&&p.area!=='Hollywood'),true,'Separate optional area'));
     panel.append(groupAreas(d.food.filter(p=>p.fallback),true,'Kimmel fallback only'))
   }
-  document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>{editor=null;tab=b.dataset.tab;render()});
+  if(typeof TripMemories!=='undefined'){
+    memories=TripMemories.createUI({execution,days,el,getDay:()=>days[current],refresh:render,afterRestore:()=>{editor=null;memoryActivity='';tab='plan';render();},dateLabel});
+  }
+  document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>{editor=null;memoryActivity='';tab=b.dataset.tab;render()});
   $('#today').onclick=()=>{tab='plan';select(today())};
   $('#reset').textContent='Reset this day’s progress';
   $('#reset').onclick=()=>{
