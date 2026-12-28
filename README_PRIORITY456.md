@@ -1,5 +1,7 @@
 # LA Travel App — priorities 4, 5 and 6
 
+**Update:** See README_MULTI_PHOTO.md for the follow-up multi-photo release (72 tests, service worker v12). The following describes the original v11 release.
+
 This cumulative package includes every update through Priority 6, starting from the accepted Priority 2 source. No changes to the original itinerary data, icons or manifest.
 
 ## Install

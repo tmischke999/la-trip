@@ -100,3 +100,12 @@ textarea.activity-input{resize:vertical}
 #backup-status{overflow-wrap:anywhere;max-width:560px;margin:0 auto}
 button:disabled{opacity:.6;cursor:wait}
 @media(max-width:390px){.tabs button{font-size:12px;padding:4px 2px}}
+
+/* Photo collections remain compact on mobile; a single photo retains the original layout. */
+.memory-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.memory-photos-single{grid-template-columns:1fr}
+.memory-photo-tile{min-width:0}
+.memory-photos:not(.memory-photos-single) .memory-image{aspect-ratio:4/3;object-fit:contain;max-height:240px}
+.memory-photo-actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.memory-photo-actions .event-action{min-height:44px;padding:5px 8px;font-size:11px}
+.memory-card input[hidden]{display:none!important}

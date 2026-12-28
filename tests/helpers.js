@@ -38,7 +38,7 @@ class Node {
   submit(){this.onsubmit?.({preventDefault(){}});}
 }
 function browser(storage,hash='#day-1',options={}){
-  const document={activeElement:null,createElement(tag){return new Node(tag,this);},
+  const document={activeElement:null,createElement(tag){const n=new Node(tag,this);if(tag==='canvas'&&options.canvas)Object.assign(n,options.canvas);return n;},
     createDocumentFragment(){return new Node('fragment',this);},
     querySelector(s){return this.root.querySelector(s);},querySelectorAll(s){return this.root.querySelectorAll(s);}};
   document.root=document.createElement('root');
@@ -51,7 +51,7 @@ function browser(storage,hash='#day-1',options={}){
   let ok=true;
   const location={hash};
   const window={localStorage:storage,indexedDB:options.indexedDB,scrollTo(){},addEventListener(){}};
-  const context=vm.createContext({document,window,location,history:{replaceState(_a,_b,h){location.hash=h;}},navigator:options.navigator||{},confirm(){return ok;},Intl,Date});
+  const context=vm.createContext({document,window,location,history:{replaceState(_a,_b,h){location.hash=h;}},navigator:options.navigator||{},confirm(){return ok;},Intl,Date,...options.globals});
   for(const file of (options.indexedDB?['data.js','memories.js','app.js']:['data.js','app.js']))vm.runInContext(fs.readFileSync(path.join(__dirname,'..',file),'utf8'),context,{filename:file});
   return {document,window,location,storage,setConfirm(v){ok=v;},id(id){return document.querySelector('#'+id);},rows(){return document.querySelectorAll('.event');},row(id){return this.rows().find(row=>row.dataset.eventId===id);},day(index){this.id('days').children[index].click();},progress(){return this.id('progress').children.map(n=>n.textContent);}};
 }
