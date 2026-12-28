@@ -172,7 +172,7 @@ test('all nine itinerary day lengths unchanged and planned data is not mutated',
 });
 test('service worker uses a new cache version and precache paths exist',()=>{
   const root=path.join(__dirname,'..'),sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
-  assert.match(sw,/CACHE='la-trip-v12'/);
+  assert.match(sw,/CACHE='la-trip-v13'/);
   const list=sw.match(/const ASSETS=(\[.*?\]);/)[1];
   const assets=JSON.parse(list.replaceAll("'",'"'));
   for(const asset of assets)assert.ok(fs.existsSync(path.resolve(root,asset)),asset);

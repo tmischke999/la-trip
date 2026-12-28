@@ -81,7 +81,7 @@ test('snapshot includes unsaved live session changes without mutating store',()=
 test('backup and recap assets are included in the updated offline shell',()=>{
   const fs=require('node:fs'),path=require('node:path');
   const read=n=>fs.readFileSync(path.join(__dirname,'..',n),'utf8');
-  assert.match(read('sw.js'),/CACHE='la-trip-v12'/);
+  assert.match(read('sw.js'),/CACHE='la-trip-v13'/);
   assert.match(read('sw.js'),/\.\/memories\.js/);
   assert.match(read('index.html'),/id="tab-memories"/);
   assert.match(read('index.html'),/id="export-trip"/);
@@ -244,8 +244,25 @@ test('memory and daily recap share all their photos; unsupported batch is not si
   app.id('tab-memories').click();await waitFor(()=>app.id('recap-text'));
   findButton(app,'Share memory').click();await waitFor(()=>payloads.length===1);
   assert.equal(payloads[0].files.length,2);
-  findButton(app,'Share').click();await waitFor(()=>payloads.length===2);
+  findButton(app,'Share recap + photos').click();await waitFor(()=>payloads.length===2);
   assert.equal(payloads[1].files.length,3);
-  supported=false;findButton(app,'Share').click();await settle();
+  supported=false;findButton(app,'Share recap + photos').click();await settle();
   assert.equal(payloads.length,2);assert.match(app.document.querySelector('.recap-section').textContent,/cannot share all 3 photos/);
+});
+
+test('dedicated photo share passes only image files for a memory and a daily recap',async()=>{
+  const indexedDB=fakeIDB(),db=M.createDatabase(indexedDB),payloads=[],checked=[];
+  await db.put(memory({photos:[photo,photo2]}));
+  await db.put(memory({id:'memory-second',photos:[photo3]}));
+  const app=browser(new MemoryStorage(),'#day-1',{indexedDB,...photoFixture(),
+    navigator:{canShare:payload=>{checked.push(payload);return !Object.hasOwn(payload,'text');},share:async payload=>payloads.push(payload)}});
+  app.id('tab-memories').click();await waitFor(()=>app.id('recap-text'));
+  const card=app.document.querySelector('.memory-card'),recap=app.document.querySelector('.recap-section');
+  const buttonIn=area=>area.querySelectorAll('button').find(b=>b.textContent==='Share photos');
+  buttonIn(card).click();await waitFor(()=>payloads.length===1);
+  assert.deepEqual(Object.keys(payloads[0]),['files']);assert.equal(payloads[0].files.length,2);
+  assert.ok(payloads[0].files.every(f=>f.type==='image/jpeg'));
+  buttonIn(recap).click();await waitFor(()=>payloads.length===2);
+  assert.deepEqual(Object.keys(payloads[1]),['files']);assert.equal(payloads[1].files.length,3);
+  assert.deepEqual(Object.keys(checked[1]),['files']);
 });

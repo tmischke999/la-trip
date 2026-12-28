@@ -131,6 +131,8 @@ const TripMemories = (() => {
         }
         payload.files=files;
       }
+      // A files-only payload deliberately omits text, title and URL. Some share targets
+      // treat a combined payload as a link or text post instead of a photo post.
       await navigator.share(payload);
     }catch(e){if(e.name!=='AbortError')status('Sharing unavailable. Copy your text and save or select the photos separately.');}
   }
@@ -230,7 +232,10 @@ const TripMemories = (() => {
                 try{await db.put({...m,note:editing.c.value});renderFresh();}catch(e){setStatus(e.message||'Memory could not be saved.');}
               },'event-action event-action-complete'),button('Cancel',renderFresh));
             }));
-            if(navigator.share)actions.append(button('Share memory',()=>{if(!saving)sharePhotos([m.activity,m.note].filter(Boolean).join('\n\n'),[m],setStatus);}));
+            if(navigator.share){
+              actions.append(button('Share memory',()=>{if(!saving)sharePhotos([m.activity,m.note].filter(Boolean).join('\n\n'),[m],setStatus);}));
+              if(m.photos.length)actions.append(button('Share photos',()=>{if(!saving)sharePhotos('',[m],setStatus);}));
+            }
             actions.append(button('Delete',()=>{
               if(saving||!confirm('Delete this memory and its photos from this device?'))return;
               mutate(()=>db.remove(m.id));
@@ -246,9 +251,13 @@ const TripMemories = (() => {
             try{await navigator.clipboard.writeText(preview.value);message.textContent='Recap copied.';}
             catch{preview.focus();preview.select();message.textContent='Select and copy the recap text.';}
           }));
-          if(navigator.share)choices.append(button('Share',()=>sharePhotos(preview.value,memories,msg=>{message.textContent=msg;}),'event-action event-action-complete'));
+          if(navigator.share){
+            const hasPhotos=memories.some(m=>m.photos.length);
+            choices.append(button(hasPhotos?'Share recap + photos':'Share recap',()=>sharePhotos(preview.value,memories,msg=>{message.textContent=msg;}),'event-action event-action-complete'));
+            if(hasPhotos)choices.append(button('Share photos',()=>sharePhotos('',memories,msg=>{message.textContent=msg;}),'event-action event-action-complete'));
+          }
           choices.append(button('Save recap',()=>download(new Blob([preview.value],{type:'text/plain;charset=utf-8'}),'LA-'+day.date+'-recap.txt')));
-          recap.append(choices,message,el('p','note','Edit the recap before sharing. All of this day’s photos are included when your device supports sharing them together.'));
+          recap.append(choices,message,el('p','note','For Facebook, copy the recap, then use Share photos and paste the text in your post. Other apps may accept Share recap + photos directly.'));
           list.append(recap);
         }catch(e){list.replaceChildren(el('p','activity-error',e.message||'Memory storage unavailable.'));submit.disabled=true;}
       }
