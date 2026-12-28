@@ -109,3 +109,8 @@ button:disabled{opacity:.6;cursor:wait}
 .memory-photo-actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
 .memory-photo-actions .event-action{min-height:44px;padding:5px 8px;font-size:11px}
 .memory-card input[hidden]{display:none!important}
+
+/* Floating return to top: safe-area-aware, accessible, and out of the way at the top. */
+.return-to-top{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:10;min-height:48px;padding:10px 16px;border:1px solid #fff;border-radius:999px;background:var(--teal);color:#fff;font-weight:750;font-size:14px;box-shadow:0 3px 14px #182c3133}
+.return-to-top[hidden]{display:none!important}
+main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}

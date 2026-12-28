@@ -681,6 +681,15 @@ if (typeof window !== 'undefined') (() => {
     }
   };
   const hash=location.hash.match(/^#day-(\d)$/);select(hash&&Number(hash[1])<days.length?Number(hash[1]):today());
+  const returnToTop=$('#return-to-top');
+  function updateReturnToTop(){returnToTop.hidden=window.scrollY<300;}
+  returnToTop.onclick=()=>{
+    $('#page-top').focus({preventScroll:true});
+    const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduced?'instant':'smooth'});
+  };
+  window.addEventListener('scroll',updateReturnToTop,{passive:true});
+  updateReturnToTop();
   const status=$('#offline-status');function offlineMessage(){status.textContent=navigator.onLine?'Offline copy ready on this device.':'Offline · cached itinerary';}
   if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{offlineMessage();window.addEventListener('online',offlineMessage);window.addEventListener('offline',offlineMessage)}).catch(()=>status.textContent='Offline copy unavailable; keep this page open.')}else status.textContent='Offline mode requires the HTTPS-hosted site.';
 })();

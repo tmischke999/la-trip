@@ -81,7 +81,7 @@ test('snapshot includes unsaved live session changes without mutating store',()=
 test('backup and recap assets are included in the updated offline shell',()=>{
   const fs=require('node:fs'),path=require('node:path');
   const read=n=>fs.readFileSync(path.join(__dirname,'..',n),'utf8');
-  assert.match(read('sw.js'),/CACHE='la-trip-v13'/);
+  assert.match(read('sw.js'),/CACHE='la-trip-v14'/);
   assert.match(read('sw.js'),/\.\/memories\.js/);
   assert.match(read('index.html'),/id="tab-memories"/);
   assert.match(read('index.html'),/id="export-trip"/);
@@ -195,74 +195,60 @@ test('share collection flattens every photo across multiple memories in order',(
   assert.deepEqual(M.collectPhotos([memory({photos:[photo,photo2]}),memory({id:'memory-second',photos:[photo3]}),memory({id:'memory-note',photos:[]})]),[
     {date,photo},{date,photo:photo2},{date,photo:photo3}]);
 });
-function photoFixture(){
-  // Fake browser image decoding and canvas JPEG output; real raster decoding is device-tested separately.
-  let current;
-  class Image {
-    constructor(){this.naturalWidth=2000;this.naturalHeight=1000;}
-    set src(value){current=value;queueMicrotask(()=>value.bad?this.onerror():this.onload());}
-  }
-  return {globals:{Image,URL:{createObjectURL:file=>file,revokeObjectURL(){}},atob,File:globalThis.File||require('node:buffer').File},
-     canvas:{getContext(){return {fillRect(){},drawImage(){}};},toDataURL(){return current.data;}}};
-}
-test('UI selects multiple photos, saves a collection, adds more and removes only the selected photo',async()=>{
-  const storage=new MemoryStorage(),indexedDB=fakeIDB(),app=browser(storage,'#day-1',{indexedDB,...photoFixture()});
-  app.id('tab-memories').click();await waitFor(()=>app.id('recap-text'));
-  const chooser=app.id('memory-photo');assert.equal(chooser.multiple,true);
-  chooser.files=[{data:photo},{data:photo2}];chooser.onchange();
-  app.id('memory-note').value='Collection';app.id('memory-form').submit();
-  await waitFor(()=>app.document.querySelectorAll('.memory-image').length===2);
-  const db=M.createDatabase(indexedDB),saved=(await db.list())[0];
-  assert.deepEqual(Array.from(saved.photos),[photo,photo2]);
-  const extra=app.id('photos-'+saved.id);assert.equal(extra.multiple,true);
-  extra.files=[{data:photo3}];await extra.onchange();
-  await waitFor(()=>app.document.querySelectorAll('.memory-image').length===3);
-  assert.deepEqual(Array.from((await db.list())[0].photos),[photo,photo2,photo3]);
-  const remove=app.document.querySelectorAll('button').find(b=>b.getAttribute('aria-label')==='Remove photo 2');
-  app.setConfirm(false);remove.click();assert.equal((await db.list())[0].photos.length,3);
-  app.setConfirm(true);remove.click();await waitFor(()=>app.document.querySelectorAll('.memory-image').length===2);
-  assert.deepEqual(Array.from((await db.list())[0].photos),[photo,photo3]);
-  const reopened=browser(storage,'#day-1',{indexedDB});reopened.id('tab-memories').click();
-  await waitFor(()=>reopened.document.querySelectorAll('.memory-image').length===2);
-});
-test('failed photo append preserves original photos and note',async()=>{
+test('photo features and all native share controls are paused without mutating existing photos',async()=>{
   const indexedDB=fakeIDB(),db=M.createDatabase(indexedDB);
   await db.put(memory({photos:[photo,photo2]}));
-  const app=browser(new MemoryStorage(),'#day-1',{indexedDB,...photoFixture()});
-  app.id('tab-memories').click();await waitFor(()=>app.id('photos-memory-fixture'));
-  const extra=app.id('photos-memory-fixture');extra.files=[{data:photo3},{bad:true}];await extra.onchange();
-  assert.deepEqual(Array.from((await db.list())[0].photos),[photo,photo2]);
-  assert.match(app.document.querySelector('.memory-card').textContent,/could not be opened/);
-});
-test('memory and daily recap share all their photos; unsupported batch is not silently dropped',async()=>{
-  const indexedDB=fakeIDB(),db=M.createDatabase(indexedDB),payloads=[];
-  await db.put(memory({photos:[photo,photo2]}));
-  await db.put(memory({id:'memory-second',photos:[photo3]}));
-  let supported=true;
-  const app=browser(new MemoryStorage(),'#day-1',{indexedDB,...photoFixture(),
-    navigator:{canShare:()=>supported,share:async payload=>payloads.push(payload)}});
+  await db.put(memory({id:'memory-photo-only',note:'',photos:[photo3]}));
+  const app=browser(new MemoryStorage(),'#day-1',{indexedDB,navigator:{share:async()=>{throw Error('Unexpected share');},canShare:()=>true}});
   app.id('tab-memories').click();await waitFor(()=>app.id('recap-text'));
-  findButton(app,'Share memory').click();await waitFor(()=>payloads.length===1);
-  assert.equal(payloads[0].files.length,2);
-  findButton(app,'Share recap + photos').click();await waitFor(()=>payloads.length===2);
-  assert.equal(payloads[1].files.length,3);
-  supported=false;findButton(app,'Share recap + photos').click();await settle();
-  assert.equal(payloads.length,2);assert.match(app.document.querySelector('.recap-section').textContent,/cannot share all 3 photos/);
+  assert.equal(app.id('memory-photo'),null);
+  assert.equal(app.id('photos-memory-fixture'),null);
+  assert.equal(app.document.querySelectorAll('.memory-image').length,0);
+  assert.ok(!app.document.querySelectorAll('button').some(b=>/^Share |Add photos|Save photo/.test(b.textContent)));
+  assert.match(app.document.querySelector('.memory-list').textContent,/saved photos retained in backup/);
+  assert.deepEqual((await db.list()).flatMap(m=>m.photos),[photo,photo2,photo3]);
 });
-
-test('dedicated photo share passes only image files for a memory and a daily recap',async()=>{
-  const indexedDB=fakeIDB(),db=M.createDatabase(indexedDB),payloads=[],checked=[];
+test('new memories require a nonblank note; editing existing notes preserves their hidden photos',async()=>{
+  const indexedDB=fakeIDB(),db=M.createDatabase(indexedDB);
   await db.put(memory({photos:[photo,photo2]}));
-  await db.put(memory({id:'memory-second',photos:[photo3]}));
-  const app=browser(new MemoryStorage(),'#day-1',{indexedDB,...photoFixture(),
-    navigator:{canShare:payload=>{checked.push(payload);return !Object.hasOwn(payload,'text');},share:async payload=>payloads.push(payload)}});
+  const app=browser(new MemoryStorage(),'#day-1',{indexedDB});
   app.id('tab-memories').click();await waitFor(()=>app.id('recap-text'));
-  const card=app.document.querySelector('.memory-card'),recap=app.document.querySelector('.recap-section');
-  const buttonIn=area=>area.querySelectorAll('button').find(b=>b.textContent==='Share photos');
-  buttonIn(card).click();await waitFor(()=>payloads.length===1);
-  assert.deepEqual(Object.keys(payloads[0]),['files']);assert.equal(payloads[0].files.length,2);
-  assert.ok(payloads[0].files.every(f=>f.type==='image/jpeg'));
-  buttonIn(recap).click();await waitFor(()=>payloads.length===2);
-  assert.deepEqual(Object.keys(payloads[1]),['files']);assert.equal(payloads[1].files.length,3);
-  assert.deepEqual(Object.keys(checked[1]),['files']);
+  app.id('memory-note').value='   ';app.id('memory-form').submit();await settle();
+  assert.match(app.id('memory-form').textContent,/Add a note/);
+  assert.equal((await db.list()).length,1);
+  findButton(app,'Edit note').click();app.id('edit-memory-fixture').value='Edited note';
+  await findButton(app,'Save').onclick();await waitFor(()=>app.id('recap-text'));
+  assert.deepEqual((await db.list())[0].photos,[photo,photo2]);
+  assert.equal((await db.list())[0].note,'Edited note');
+  app.id('memory-note').value='New note';app.id('memory-form').submit();
+  await waitFor(()=>app.document.querySelectorAll('.memory-card').length===2);
+  assert.deepEqual((await db.list()).find(m=>m.note==='New note').photos,[]);
+});
+test('Copy recap copies current editable text with no share invocation',async()=>{
+  const copied=[];
+  const app=browser(new MemoryStorage(),'#day-1',{indexedDB:fakeIDB(),navigator:{clipboard:{writeText:async text=>copied.push(text)},share:async()=>{throw Error('Unexpected share');}}});
+  app.id('tab-memories').click();await waitFor(()=>app.id('recap-text'));
+  app.id('recap-text').value='Edited recap for Facebook';
+  await findButton(app,'Copy recap').onclick();
+  assert.deepEqual(copied,['Edited recap for Facebook']);
+  assert.match(app.document.querySelector('.recap-section').textContent,/Recap copied/);
+});
+test('Copy recap falls back to selecting the text if clipboard access fails',async()=>{
+  const app=browser(new MemoryStorage(),'#day-1',{indexedDB:fakeIDB(),navigator:{clipboard:{writeText:async()=>{throw Error('Denied');}}}});
+  app.id('tab-memories').click();await waitFor(()=>app.id('recap-text'));
+  await findButton(app,'Copy recap').onclick();
+  assert.equal(app.document.activeElement,app.id('recap-text'));
+  assert.equal(app.id('recap-text').selected,true);
+  assert.match(app.document.querySelector('.recap-section').textContent,/Select and copy the recap text/);
+});
+test('floating Return to top appears after scrolling, returns to top, and preserves day and tab',()=>{
+  const app=browser(new MemoryStorage(),'#day-1'),top=app.id('return-to-top');
+  assert.equal(top.hidden,true);
+  app.id('tab-food').click();app.window.scrollTo({top:299});assert.equal(top.hidden,true);
+  app.window.scrollTo({top:300});assert.equal(top.hidden,false);
+  top.click();assert.equal(app.window.lastScroll.top,0);assert.equal(app.window.lastScroll.behavior,'smooth');
+  assert.equal(top.hidden,true);assert.equal(app.document.activeElement,app.id('page-top'));
+  assert.equal(app.location.hash,'#day-1');assert.equal(app.id('tab-food').getAttribute('aria-selected'),'true');
+  const reduced=browser(new MemoryStorage(),'#day-1',{reducedMotion:true});reduced.window.scrollTo({top:1000});reduced.id('return-to-top').click();
+  assert.equal(reduced.window.lastScroll.behavior,'instant');
 });

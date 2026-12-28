@@ -33,6 +33,7 @@ class Node {
   }
   querySelector(selector){return this.querySelectorAll(selector)[0]||null;}
   focus(){this.document.activeElement=this;}
+  select(){this.selected=true;}
   scrollIntoView(){}
   click(){this.onclick?.();}
   submit(){this.onsubmit?.({preventDefault(){}});}
@@ -45,12 +46,16 @@ function browser(storage,hash='#day-1',options={}){
   const append=(tag,id,cls,parent=document.root)=>{
     const n=document.createElement(tag);n.id=id;n.className=cls||'';parent.append(n);return n;
   };
-  for(const [tag,id] of [['button','today'],['nav','days'],['p','day-meta'],['h2','day-title'],['p','area'],['div','progress'],['p','save-status'],['section','content'],['p','offline-status'],['button','reset']])append(tag,id);
+  for(const [tag,id] of [['header','page-top'],['button','return-to-top'],['button','today'],['nav','days'],['p','day-meta'],['h2','day-title'],['p','area'],['div','progress'],['p','save-status'],['section','content'],['p','offline-status'],['button','reset']])append(tag,id);
   if(options.indexedDB){append('button','export-trip');append('button','restore-trip');append('input','backup-file');append('p','backup-status');}
   for(const tab of (options.indexedDB?['plan','places','food','memories']:['plan','places','food'])){const n=append('button','tab-'+tab);n.dataset.tab=tab;n.setAttribute('role','tab');}
   let ok=true;
   const location={hash};
-  const window={localStorage:storage,indexedDB:options.indexedDB,scrollTo(){},addEventListener(){}};
+  const listeners={};
+  const window={localStorage:storage,indexedDB:options.indexedDB,scrollY:0,lastScroll:null,
+    scrollTo(params){this.lastScroll=params;this.scrollY=params.top;listeners.scroll?.();},
+    addEventListener(type,callback){listeners[type]=callback;},
+    matchMedia(){return {matches:!!options.reducedMotion};}};
   const context=vm.createContext({document,window,location,history:{replaceState(_a,_b,h){location.hash=h;}},navigator:options.navigator||{},confirm(){return ok;},Intl,Date,...options.globals});
   for(const file of (options.indexedDB?['data.js','memories.js','app.js']:['data.js','app.js']))vm.runInContext(fs.readFileSync(path.join(__dirname,'..',file),'utf8'),context,{filename:file});
   return {document,window,location,storage,setConfirm(v){ok=v;},id(id){return document.querySelector('#'+id);},rows(){return document.querySelectorAll('.event');},row(id){return this.rows().find(row=>row.dataset.eventId===id);},day(index){this.id('days').children[index].click();},progress(){return this.id('progress').children.map(n=>n.textContent);}};

@@ -2,6 +2,8 @@
 // No dependencies, network uploads, or account required.
 const TripMemories = (() => {
   'use strict';
+  // Paused for this trip: keep all existing photo data and code for a future release.
+  const ENABLE_PHOTOS=false, ENABLE_NATIVE_SHARING=false;
   const BACKUP_FORMAT='la-trip-backup', BACKUP_VERSION=2, MAX_BACKUP=150*1024*1024;
   const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d+'T00:00:00Z'))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;
   const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
@@ -151,21 +153,27 @@ const TripMemories = (() => {
       panel.append(container);
       const form=el('form','activity-form');form.id='memory-form';
       form.append(el('h3','activity-form-title',activity?'Memory · '+activity:'Add a memory'));
-      const note=field('Note (optional)','memory-note','textarea');note.c.rows=3;note.c.maxLength=3000;
-      const photo=field('Photos (optional)','memory-photo','input');photo.c.type='file';photo.c.accept='image/*';photo.c.multiple=true;
-      const selected=el('p','note');selected.setAttribute('aria-live','polite');
-      photo.c.onchange=()=>{const count=photo.c.files?.length||0;selected.textContent=count?count+' photo'+(count===1?'':'s')+' selected':'';};
-      photo.wrap.append(selected);
+      const note=field(ENABLE_PHOTOS?'Note (optional)':'Note','memory-note','textarea');note.c.rows=3;note.c.maxLength=3000;note.c.required=!ENABLE_PHOTOS;
+      let photo;
+      if(ENABLE_PHOTOS){
+        photo=field('Photos (optional)','memory-photo','input');photo.c.type='file';photo.c.accept='image/*';photo.c.multiple=true;
+        const selected=el('p','note');selected.setAttribute('aria-live','polite');
+        photo.c.onchange=()=>{const count=photo.c.files?.length||0;selected.textContent=count?count+' photo'+(count===1?'':'s')+' selected':'';};
+        photo.wrap.append(selected);
+      }
       const error=el('p','activity-error');error.hidden=true;error.setAttribute('role','alert');
       const submit=el('button','event-action event-action-complete','Save memory');submit.type='submit';
-      form.append(note.wrap,photo.wrap,error,submit);
+      form.append(note.wrap);
+      if(photo)form.append(photo.wrap);
+      form.append(error,submit);
       container.append(form);
       const list=el('section','memory-list');list.append(el('p','intro','Loading memories…'));container.append(list);
       const fail=e=>{error.textContent=e.message||'Memory could not be saved.';error.hidden=false;};
       form.onsubmit=async event=>{
         event.preventDefault();if(submit.disabled)return;submit.disabled=true;error.hidden=true;
         try{
-          const photos=await compressPhotos(photo.c.files,compressPhoto,(n,total)=>{submit.textContent='Preparing photos '+(n+1)+' / '+total+'…';});
+          if(!ENABLE_PHOTOS&&!note.c.value.trim())throw new Error('Add a note.');
+          const photos=photo?await compressPhotos(photo.c.files,compressPhoto,(n,total)=>{submit.textContent='Preparing photos '+(n+1)+' / '+total+'…';}):[];
           await db.put(createMemory(day.date,note.c.value.trim(),activity,photos));
           // New selection is intentionally not carried into another day's form.
           if(container.isConnected)renderFresh();
@@ -192,7 +200,7 @@ const TripMemories = (() => {
               catch(e){setStatus(e.message||'Memory could not be saved.');}
               finally{saving=false;}
             }
-            if(m.photos.length){
+            if(ENABLE_PHOTOS&&m.photos.length){
               const gallery=el('div','memory-photos'+(m.photos.length===1?' memory-photos-single':''));
               m.photos.forEach((photo,j)=>{
                 const tile=el('div','memory-photo-tile'),img=el('img','memory-image');img.src=photo;
@@ -211,19 +219,23 @@ const TripMemories = (() => {
               });
               card.append(gallery,el('p','note',m.photos.length+' photo'+(m.photos.length===1?'':'s')));
             }
+            if(!ENABLE_PHOTOS&&m.photos.length&&!m.note)card.append(el('p','note','Photo-only memory (saved photos retained in backup).'));
             if(m.note)card.append(el('p','memory-note',m.note));
             const actions=el('div','event-actions');
-            const extra=el('input');extra.type='file';extra.accept='image/*';extra.multiple=true;extra.hidden=true;extra.id='photos-'+m.id;
-            extra.onchange=async()=>{
-              const files=Array.from(extra.files||[]);extra.value='';
-              if(!files.length||saving)return;
-              await mutate(async()=>{
-                const added=await compressPhotos(files,compressPhoto,(n,total)=>setStatus('Preparing photos '+(n+1)+' / '+total+'…'));
-                await db.put({...m,photos:[...m.photos,...added]});
-              });
-            };
-            card.append(extra);
-            actions.append(button('+ Add photos',()=>{if(!saving)extra.click();}),button('Edit note',()=>{
+            if(ENABLE_PHOTOS){
+              const extra=el('input');extra.type='file';extra.accept='image/*';extra.multiple=true;extra.hidden=true;extra.id='photos-'+m.id;
+              extra.onchange=async()=>{
+                const files=Array.from(extra.files||[]);extra.value='';
+                if(!files.length||saving)return;
+                await mutate(async()=>{
+                  const added=await compressPhotos(files,compressPhoto,(n,total)=>setStatus('Preparing photos '+(n+1)+' / '+total+'…'));
+                  await db.put({...m,photos:[...m.photos,...added]});
+                });
+              };
+              card.append(extra);
+              actions.append(button('+ Add photos',()=>{if(!saving)extra.click();}));
+            }
+            actions.append(button('Edit note',()=>{
               if(saving)return;
               const editing=field('Note','edit-'+m.id,'textarea');editing.c.value=m.note;editing.c.rows=3;editing.c.maxLength=3000;
               // Other mutations are unavailable while editing to avoid stale writes.
@@ -232,7 +244,7 @@ const TripMemories = (() => {
                 try{await db.put({...m,note:editing.c.value});renderFresh();}catch(e){setStatus(e.message||'Memory could not be saved.');}
               },'event-action event-action-complete'),button('Cancel',renderFresh));
             }));
-            if(navigator.share){
+            if(ENABLE_NATIVE_SHARING&&navigator.share){
               actions.append(button('Share memory',()=>{if(!saving)sharePhotos([m.activity,m.note].filter(Boolean).join('\n\n'),[m],setStatus);}));
               if(m.photos.length)actions.append(button('Share photos',()=>{if(!saving)sharePhotos('',[m],setStatus);}));
             }
@@ -251,13 +263,13 @@ const TripMemories = (() => {
             try{await navigator.clipboard.writeText(preview.value);message.textContent='Recap copied.';}
             catch{preview.focus();preview.select();message.textContent='Select and copy the recap text.';}
           }));
-          if(navigator.share){
+          if(ENABLE_NATIVE_SHARING&&navigator.share){
             const hasPhotos=memories.some(m=>m.photos.length);
             choices.append(button(hasPhotos?'Share recap + photos':'Share recap',()=>sharePhotos(preview.value,memories,msg=>{message.textContent=msg;}),'event-action event-action-complete'));
             if(hasPhotos)choices.append(button('Share photos',()=>sharePhotos('',memories,msg=>{message.textContent=msg;}),'event-action event-action-complete'));
           }
           choices.append(button('Save recap',()=>download(new Blob([preview.value],{type:'text/plain;charset=utf-8'}),'LA-'+day.date+'-recap.txt')));
-          recap.append(choices,message,el('p','note','For Facebook, copy the recap, then use Share photos and paste the text in your post. Other apps may accept Share recap + photos directly.'));
+          recap.append(choices,message,el('p','note','Copy the recap, open Facebook to create a photo post, select your photos, and paste the recap.'));
           list.append(recap);
         }catch(e){list.replaceChildren(el('p','activity-error',e.message||'Memory storage unavailable.'));submit.disabled=true;}
       }
@@ -271,7 +283,7 @@ const TripMemories = (() => {
       try{
         const payload=JSON.stringify(makeBackup(execution,await db.list()));
         const blob=new Blob([payload],{type:'application/json'});
-        if(blob.size>MAX_BACKUP)throw new Error('Backup is too large. Save photos separately and remove some memories first.');
+        if(blob.size>MAX_BACKUP)throw new Error('Backup is too large. Keep your original backup and remove unneeded memories before retrying.');
         download(blob,'LA-trip-backup-'+getDay().date+'-'+Date.now()+'.json');
         status('Backup downloaded. Keep it in Files or another safe location; it contains your private trip notes and photos.');
       }catch(e){status(e.message||'Backup could not be created.');}
