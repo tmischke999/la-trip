@@ -140,7 +140,7 @@ test('reload and day navigation preserve both statuses, tab behavior, and hidden
   assert.equal(app.row(first).querySelector('.event-details').open,false);
   app.id('tab-places').click();assert.equal(app.id('progress').hidden,true);assert.equal(app.id('reset').hidden,true);assert.ok(app.document.querySelector('.place'));
   app.id('tab-food').click();assert.ok(app.document.querySelector('.place'));
-  app.day(2);assert.deepEqual(app.progress(),['0 / 9 completed','0 skipped · 9 pending']);
+  app.day(2);assert.deepEqual(app.progress(),['0 / 14 completed','0 skipped · 14 pending']);
   app.day(1);assert.equal(app.row(first).dataset.status,'completed');assert.equal(app.row(second).dataset.status,'skipped');
   assert.equal(app.id('progress').hidden,false);
 });
@@ -161,10 +161,10 @@ test('UI visibly warns when saving fails and clears warning on a successful retr
   assert.equal(app.id('save-status').hidden,true);
   assert.deepEqual(app.progress(),['1 / 11 completed','1 skipped · 9 pending']);
 });
-test('all nine itinerary day lengths unchanged and planned data is not mutated',()=>{
+test('all nine revised itinerary day lengths and planned data is not mutated',()=>{
   const app=browser(new MemoryStorage());
   const before=JSON.stringify(app.window.TRIP);
-  [3,11,9,17,12,9,8,8,1].forEach((count,index)=>{
+  [3,11,14,5,9,9,8,9,1].forEach((count,index)=>{
     app.day(index);assert.equal(app.rows().length,count);
     app.rows()[0].querySelector('.event-action-skip').click();
   });
@@ -172,8 +172,25 @@ test('all nine itinerary day lengths unchanged and planned data is not mutated',
 });
 test('service worker uses a new cache version and precache paths exist',()=>{
   const root=path.join(__dirname,'..'),sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
-  assert.match(sw,/CACHE='la-trip-v14'/);
+  assert.match(sw,/CACHE='la-trip-v15'/);
   const list=sw.match(/const ASSETS=(\[.*?\]);/)[1];
   const assets=JSON.parse(list.replaceAll("'",'"'));
   for(const asset of assets)assert.ok(fs.existsSync(path.resolve(root,asset)),asset);
+});
+
+test('weather deferrals are collapsed, excluded from progress and preserve existing stored records',()=>{
+  const saved=expectedState({a2:'completed',a3:'completed',a5:'completed',a6:'skipped',a34:'skipped'});
+  const storage=new MemoryStorage({[STORAGE_KEY]:JSON.stringify(saved)});
+  const app=browser(storage,'#day-2');
+  const group=app.document.querySelector('.weather-deferred');
+  assert.ok(group);assert.equal(group.open,false);
+  assert.match(group.textContent,/Square Enix merchandise shop/);
+  assert.match(group.textContent,/Previously marked: skipped/);
+  assert.deepEqual(app.progress(),['0 / 14 completed','0 skipped · 14 pending']);
+  assert.equal(app.row('a34'),undefined);
+  app.day(4);assert.match(app.document.querySelector('.weather-deferred').textContent,/Urban Light/);
+  assert.equal(app.progress()[0],'0 / 9 completed');
+  app.day(0);assert.equal(app.row('a2').dataset.status,'completed');
+  app.day(1);assert.equal(app.row('a5').dataset.status,'completed');assert.equal(app.row('a6').dataset.status,'skipped');
+  assert.deepEqual(JSON.parse(storage.getItem(STORAGE_KEY)),saved);
 });

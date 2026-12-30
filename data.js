@@ -486,13 +486,13 @@ window.TRIP = {
     {
       "date": "2026-12-30",
       "label": "Day 2",
-      "title": "Hollywood & Paramount",
-      "area": "Hollywood / Melrose",
+      "title": "Little Tokyo & Paramount",
+      "area": "Downtown Los Angeles / Hollywood / Paramount",
       "events": [
         {
           "id": "a16",
           "start": "7:30 AM",
-          "end": "9:30 AM",
+          "end": "9:00 AM",
           "title": "Breakfast / free time",
           "type": "Meal",
           "note": "",
@@ -500,40 +500,108 @@ window.TRIP = {
           "route": null
         },
         {
-          "id": "a-relaxed-paramount",
-          "start": "9:30 AM",
+          "id": "weather-wed-ride",
+          "start": "9:00 AM",
+          "end": "9:45 AM",
+          "title": "Waymo to Little Tokyo",
+          "type": "Rideshare",
+          "note": "Drop near Fugetsu-Do / Square Enix.",
+          "maps": [
+            "315 E 1st St, Los Angeles"
+          ],
+          "route": {
+            "mode": "Waymo",
+            "instruction": "Ride directly to Little Tokyo; allow extra time for rain.",
+            "eta": "up to 45 min",
+            "cost": ""
+          }
+        },
+        {
+          "id": "weather-wed-enix-exterior",
+          "start": "9:45 AM",
+          "end": "10:00 AM",
+          "title": "Fugetsu-Do / Square Enix exterior",
+          "type": "Definite",
+          "note": "Fugetsu-Do opens at 8 AM; closes Jan 1–6. Square Enix shop opens at 11:30 AM; exterior only today. Marty can decide whether to return.",
+          "maps": [
+            "Fugetsu-Do",
+            "Square Enix Cafe & Shop Los Angeles"
+          ],
+          "route": null
+        },
+        {
+          "id": "a36",
+          "start": "10:00 AM",
+          "end": "10:30 AM",
+          "title": "Japanese Village Plaza / abbreviated visit",
+          "type": "Definite",
+          "note": "Browse open shops; Nijiya Market opens at 9 AM. Extended gaming and collectible shopping deferred due to rain.",
+          "maps": [
+            "Japanese Village Plaza"
+          ],
+          "route": null
+        },
+        {
+          "id": "a37",
+          "start": "10:30 AM",
+          "end": "10:45 AM",
+          "title": "Walk toward Olvera Street",
+          "type": "Walk",
+          "note": "Short walk only if weather permits; use Waymo if needed.",
+          "maps": [
+            "Olvera Street"
+          ],
+          "route": null
+        },
+        {
+          "id": "a38",
+          "start": "10:45 AM",
           "end": "11:00 AM",
-          "title": "Relaxed morning / optional Hollywood browsing",
-          "type": "Flexible",
-          "note": "Explore nearby Hollywood shops at your own pace.",
-          "maps": [],
+          "title": "Olvera Street",
+          "type": "Definite",
+          "note": "Brief visit; vendors generally open around 9–10 AM.",
+          "maps": [
+            "Olvera Street"
+          ],
+          "route": null
+        },
+        {
+          "id": "a39",
+          "start": "11:00 AM",
+          "end": "11:10 AM",
+          "title": "Union Station",
+          "type": "Definite",
+          "note": "Blade Runner filming location; historic interior.",
+          "maps": [
+            "Union Station Los Angeles"
+          ],
           "route": null
         },
         {
           "id": "a19",
-          "start": "11:00 AM",
-          "end": "11:45 AM",
-          "title": "Lunch",
+          "start": "11:10 AM",
+          "end": "11:20 AM",
+          "title": "Quick lunch / takeaway",
           "type": "Meal",
-          "note": "Eat before leaving for Paramount.",
+          "note": "Grab food before Paramount as time allows; do not delay departure.",
           "maps": [],
           "route": null
         },
         {
           "id": "a20",
-          "start": "11:45 AM",
+          "start": "11:20 AM",
           "end": "12:15 PM",
-          "title": "Ride to Paramount",
+          "title": "Waymo to Paramount",
           "type": "Rideshare",
-          "note": "Target arrival at the Paramount Studio Tour entrance by 12:15 PM. Check-in required by 12:30 PM.",
+          "note": "Target arrival 12:15 PM; required check-in by 12:30 PM. Allow rain and traffic buffer.",
           "maps": [
             "Paramount Pictures Studio Tour"
           ],
           "route": {
-            "mode": "Rideshare",
-            "instruction": "Designated tour entrance; depart 11:45 AM, target arrival 12:15 PM, required 12:30 PM.",
-            "eta": "up to 30 min",
-            "cost": "$12–$20"
+            "mode": "Waymo",
+            "instruction": "Pickup near Union Station; direct to Paramount Studio Tour Center, 5515 Melrose Ave.",
+            "eta": "up to 55 min",
+            "cost": ""
           }
         },
         {
@@ -564,15 +632,15 @@ window.TRIP = {
           "id": "a23",
           "start": "4:00 PM",
           "end": "4:35 PM",
-          "title": "Return to Hollywood",
+          "title": "Waymo back to Hollywood",
           "type": "Rideshare",
           "note": "",
           "maps": [],
           "route": {
-            "mode": "Rideshare",
+            "mode": "Waymo",
             "instruction": "Direct return to Hollywood.",
-            "eta": "up to 35 min",
-            "cost": "$12–$20"
+            "eta": "up to 45 min",
+            "cost": ""
           }
         },
         {
@@ -643,6 +711,46 @@ window.TRIP = {
           "priority": "Optional",
           "hours": "8:30 AM–5 PM (grounds)",
           "note": "",
+          "fallback": false
+        },
+        {
+          "name": "Little Tokyo",
+          "area": "Downtown / Little Tokyo",
+          "priority": "Definite",
+          "hours": "Public exterior / street; daylight recommended; no fixed venue hours",
+          "note": "",
+          "fallback": false
+        },
+        {
+          "name": "Japanese Village Plaza",
+          "area": "Downtown / Little Tokyo",
+          "priority": "Definite",
+          "hours": "Individual tenant hours; no common schedule",
+          "note": "",
+          "fallback": false
+        },
+        {
+          "name": "Olvera Street",
+          "area": "Downtown / Little Tokyo",
+          "priority": "Definite",
+          "hours": "Individual vendor hours vary; NYE hours not confirmed",
+          "note": "Historic marketplace across from Union Station",
+          "fallback": false
+        },
+        {
+          "name": "Union Station",
+          "area": "Downtown / Little Tokyo",
+          "priority": "Definite",
+          "hours": "Station access; public areas only",
+          "note": "800 N Alameda St; Blade Runner filming location",
+          "fallback": false
+        },
+        {
+          "name": "Fugetsu-Do",
+          "area": "Downtown / Little Tokyo",
+          "priority": "Definite",
+          "hours": "8 AM–6 PM; closed Jan 1–6",
+          "note": "Historic mochi shop; across from Square Enix.",
           "fallback": false
         }
       ],
@@ -782,75 +890,165 @@ window.TRIP = {
           "menu": "",
           "fallback": false,
           "general": true
+        },
+        {
+          "name": "Grand Central Market vendors",
+          "area": "Downtown / Little Tokyo",
+          "type": "Lunch",
+          "hours": "TBD",
+          "menu": "",
+          "fallback": false,
+          "general": false
+        },
+        {
+          "name": "Square Enix Café",
+          "area": "Downtown / Little Tokyo",
+          "type": "Lunch",
+          "hours": "TBD",
+          "menu": "",
+          "fallback": false,
+          "general": false
+        },
+        {
+          "name": "Japanese Village Plaza restaurants",
+          "area": "Downtown / Little Tokyo",
+          "type": "Lunch",
+          "hours": "TBD",
+          "menu": "",
+          "fallback": false,
+          "general": false
+        },
+        {
+          "name": "Original Pantry Café",
+          "area": "Downtown / Little Tokyo",
+          "type": "Lunch",
+          "hours": "TBD",
+          "menu": "",
+          "fallback": false,
+          "general": false
+        },
+        {
+          "name": "Javier’s",
+          "area": "Downtown / Little Tokyo",
+          "type": "Lunch",
+          "hours": "TBD",
+          "menu": "",
+          "fallback": false,
+          "general": false
+        },
+        {
+          "name": "Daikokuya",
+          "area": "Downtown / Little Tokyo",
+          "type": "Lunch — Ramen",
+          "hours": "Verify holiday",
+          "menu": "",
+          "fallback": false,
+          "general": false
+        },
+        {
+          "name": "Marugame Monzo",
+          "area": "Downtown / Little Tokyo",
+          "type": "Lunch — Udon",
+          "hours": "Verify holiday",
+          "menu": "",
+          "fallback": false,
+          "general": false
+        },
+        {
+          "name": "Kouraku",
+          "area": "Downtown / Little Tokyo",
+          "type": "Lunch — Japanese comfort food",
+          "hours": "Verify holiday",
+          "menu": "",
+          "fallback": false,
+          "general": false
+        },
+        {
+          "name": "Suehiro Mini",
+          "area": "Downtown / Little Tokyo",
+          "type": "Lunch — Japanese diner",
+          "hours": "Verify holiday",
+          "menu": "",
+          "fallback": false,
+          "general": false
+        },
+        {
+          "name": "Chinchikurin",
+          "area": "Downtown / Little Tokyo",
+          "type": "Lunch — Okonomiyaki",
+          "hours": "Verify holiday",
+          "menu": "",
+          "fallback": false,
+          "general": false
+        },
+        {
+          "name": "Mitsuru Cafe",
+          "area": "Downtown / Little Tokyo",
+          "type": "Lunch — Street food",
+          "hours": "Verify holiday",
+          "menu": "",
+          "fallback": false,
+          "general": false
+        },
+        {
+          "name": "Fugetsu-Do",
+          "area": "Downtown / Little Tokyo",
+          "type": "Lunch — Sweets",
+          "hours": "Verify holiday",
+          "menu": "",
+          "fallback": false,
+          "general": false
+        },
+        {
+          "name": "Sushi Gen",
+          "area": "Downtown / Little Tokyo",
+          "type": "Lunch — Sushi",
+          "hours": "Verify holiday",
+          "menu": "",
+          "fallback": false,
+          "general": false
+        },
+        {
+          "name": "Far Bar",
+          "area": "Little Tokyo",
+          "type": "Drinks / dinner",
+          "hours": "Thu 3 PM–midnight regular; verify NYE",
+          "menu": "",
+          "fallback": false,
+          "general": false,
+          "note": "347 E 1st St. Afternoon or evening option."
+        },
+        {
+          "name": "Avenue 26 Tacos (Tacos La 26)",
+          "area": "Little Tokyo",
+          "type": "Snack / lunch — Tacos",
+          "hours": "Verify NYE",
+          "menu": "",
+          "fallback": false,
+          "general": false,
+          "note": "353 S Alameda St. Ask for the potato cooked in taco drippings."
+        },
+        {
+          "name": "KB333 Korean BBQ",
+          "area": "Little Tokyo",
+          "type": "Dinner — All-you-can-eat Korean BBQ",
+          "hours": "11:30 AM–11 PM regular Thu; verify NYE",
+          "menu": "",
+          "fallback": false,
+          "general": false,
+          "note": "333 S Alameda St. Optional Max Karaoke private rooms in same complex afterward; confirm holiday availability."
         }
-      ]
-    },
-    {
-      "date": "2026-12-31",
-      "label": "Day 3",
-      "title": "Downtown LA & Little Tokyo",
-      "area": "Downtown Los Angeles / Little Tokyo",
-      "events": [
-        {
-          "id": "a26",
-          "start": "7:30 AM",
-          "end": "9:45 AM",
-          "title": "Breakfast / relaxed morning",
-          "type": "Meal",
-          "note": "",
-          "maps": [],
-          "route": null
-        },
-        {
-          "id": "a17",
-          "start": "9:45 AM",
-          "end": "10:00 AM",
-          "title": "Walk to Hollywood/Vine Metro",
-          "type": "Walk",
-          "note": "",
-          "maps": [
-            "Hollywood/Vine Metro Station"
-          ],
-          "route": null
-        },
-        {
-          "id": "a27",
-          "start": "10:00 AM",
-          "end": "10:45 AM",
-          "title": "Metro to Pershing Square",
-          "type": "Transit",
-          "note": "Downtown walking route: approximately 2.8 miles / 66 min, excluding stops (Google Maps).",
-          "maps": [
-            "Pershing Square Metro Station"
-          ],
-          "route": {
-            "mode": "Metro",
-            "instruction": "Walk to Hollywood/Vine. Take Metro B Line toward Union Station; exit at Pershing Square (500 S Hill St) toward 5th Street, then walk to the Biltmore.",
-            "eta": "35–45 min",
-            "cost": "$3.50"
-          }
-        },
+      ],
+      "deferred": [
         {
           "id": "a28",
           "start": "10:45 AM",
           "end": "11:10 AM",
           "title": "Biltmore Hotel",
           "type": "Definite",
-          "note": "Ghostbusters filming location; public lobby access subject to hotel policy.",
+          "note": "Ghostbusters filming location; public lobby access subject to hotel policy. Deferred due to weather-related itinerary changes.",
           "maps": [
             "Millennium Biltmore Los Angeles"
-          ],
-          "route": null
-        },
-        {
-          "id": "a-new-gcm-walk",
-          "start": "11:10 AM",
-          "end": "11:20 AM",
-          "title": "Walk to Grand Central Market",
-          "type": "Walk",
-          "note": "",
-          "maps": [
-            "Grand Central Market"
           ],
           "route": null
         },
@@ -860,7 +1058,7 @@ window.TRIP = {
           "end": "12:00 PM",
           "title": "Grand Central Market / lunch",
           "type": "Meal",
-          "note": "Lunch around 11:20 AM; flexible depending on appetite.",
+          "note": "Lunch around 11:20 AM; flexible depending on appetite. Deferred due to weather-related itinerary changes.",
           "maps": [
             "Grand Central Market"
           ],
@@ -872,7 +1070,7 @@ window.TRIP = {
           "end": "12:20 PM",
           "title": "Bradbury Building",
           "type": "Definite",
-          "note": "",
+          "note": "Deferred due to weather-related itinerary changes.",
           "maps": [
             "Bradbury Building"
           ],
@@ -884,7 +1082,7 @@ window.TRIP = {
           "end": "12:40 PM",
           "title": "Angels Flight or walk uphill",
           "type": "Optional",
-          "note": "Board at Hill Street and ride uphill to Grand Avenue; walk if preferred.",
+          "note": "Board at Hill Street and ride uphill to Grand Avenue; walk if preferred. Deferred due to weather-related itinerary changes.",
           "maps": [
             "Angels Flight Railway"
           ],
@@ -896,21 +1094,9 @@ window.TRIP = {
           "end": "1:10 PM",
           "title": "Grand Avenue / Disney Concert Hall",
           "type": "Definite",
-          "note": "Exterior; optional Bonaventure lobby if time.",
+          "note": "Exterior; optional Bonaventure lobby if time. Deferred due to weather-related itinerary changes.",
           "maps": [
             "Walt Disney Concert Hall"
-          ],
-          "route": null
-        },
-        {
-          "id": "a33",
-          "start": "1:10 PM",
-          "end": "1:35 PM",
-          "title": "Walk to Square Enix / Little Tokyo",
-          "type": "Walk",
-          "note": "",
-          "maps": [
-            "Square Enix Little Tokyo Los Angeles"
           ],
           "route": null
         },
@@ -920,133 +1106,153 @@ window.TRIP = {
           "end": "2:05 PM",
           "title": "Square Enix merchandise shop",
           "type": "Definite",
-          "note": "Closes at 4:00 PM on New Year’s Eve; shop only.",
+          "note": "Closes at 4:00 PM on New Year’s Eve; shop only. Deferred due to weather-related itinerary changes.",
           "maps": [
             "Square Enix Little Tokyo Los Angeles"
           ],
           "route": null
         },
         {
-          "id": "a36",
-          "start": "2:05 PM",
-          "end": "3:30 PM",
-          "title": "Japanese Village Plaza / Little Tokyo shops",
-          "type": "Definite",
-          "note": "Verify individual holiday closing times.",
+          "id": "weather-deferred-shopping",
+          "start": "",
+          "end": "",
+          "title": "Extended Little Tokyo gaming and collectible shopping",
+          "type": "Optional",
+          "note": "Deferred due to weather and late shop opening times. May be added manually on another day.",
           "maps": [
-            "Japanese Village Plaza"
+            "Japanese Village Plaza",
+            "Anime Jungle"
           ],
           "route": null
-        },
+        }
+      ],
+      "supersededEvents": [
         {
-          "id": "a37",
-          "start": "3:30 PM",
-          "end": "3:50 PM",
-          "title": "Walk toward Olvera Street",
-          "type": "Walk",
+          "id": "a-relaxed-paramount",
+          "start": "9:30 AM",
+          "end": "11:00 AM",
+          "title": "Relaxed morning / optional Hollywood browsing",
+          "type": "Flexible",
+          "note": "Explore nearby Hollywood shops at your own pace.",
+          "maps": [],
+          "route": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "label": "Day 3",
+      "title": "Hollywood Museum & optional Little Tokyo",
+      "area": "Hollywood / optional Little Tokyo",
+      "events": [
+        {
+          "id": "a26",
+          "start": "8:00 AM",
+          "end": "9:45 AM",
+          "title": "Breakfast / relaxed morning",
+          "type": "Meal",
           "note": "",
+          "maps": [],
+          "route": null
+        },
+        {
+          "id": "a18",
+          "start": "10:00 AM",
+          "end": "12:30 PM",
+          "title": "Hollywood Museum",
+          "type": "Definite",
+          "note": "Museum email confirmed New Year’s Eve hours 10 AM–2 PM. Purchase admission onsite.",
           "maps": [
-            "Olvera Street"
+            "Hollywood Museum"
           ],
           "route": null
         },
         {
-          "id": "a38",
-          "start": "3:50 PM",
-          "end": "4:25 PM",
-          "title": "Olvera Street",
-          "type": "Definite",
-          "note": "Vendor holiday hours may vary; exterior stroll if shops are closed.",
-          "maps": [
-            "Olvera Street"
-          ],
+          "id": "weather-thu-lunch",
+          "start": "12:30 PM",
+          "end": "1:15 PM",
+          "title": "Lunch",
+          "type": "Meal",
+          "note": "Flexible near the Hollywood Museum.",
+          "maps": [],
           "route": null
         },
         {
-          "id": "a39",
-          "start": "4:25 PM",
-          "end": "4:45 PM",
-          "title": "Union Station",
-          "type": "Definite",
-          "note": "Blade Runner filming location.",
-          "maps": [
-            "Union Station Los Angeles"
-          ],
+          "id": "weather-thu-free",
+          "start": "1:15 PM",
+          "end": "",
+          "title": "Flexible afternoon / rest",
+          "type": "Flexible",
+          "note": "Square Enix is optional only if Marty wants to return and weather permits; shop open 11:30 AM–4 PM today. Use Waymo if going. No commitment.",
+          "maps": [],
           "route": null
         },
         {
           "id": "a41",
-          "start": "4:45 PM",
-          "end": "5:45 PM",
-          "title": "Dinner downtown",
+          "start": "",
+          "end": "",
+          "title": "Dinner",
           "type": "Meal",
           "note": "Flexible; verify New Year’s Eve hours.",
           "maps": [],
           "route": null
-        },
-        {
-          "id": "a40",
-          "start": "5:45 PM",
-          "end": "6:45 PM",
-          "title": "Metro to Hollywood",
-          "type": "Transit",
-          "note": "",
-          "maps": [],
-          "route": {
-            "mode": "Metro",
-            "instruction": "Walk to Union Station. Take Metro B Line toward North Hollywood; exit Hollywood/Vine and walk.",
-            "eta": "45–60 min",
-            "cost": "$3.50"
-          }
         }
       ],
       "activities": [
         {
+          "name": "Hollywood Museum",
+          "area": "Hollywood",
+          "priority": "Definite",
+          "hours": "10 AM–2 PM NYE (museum email confirmation)",
+          "note": "Moved from Saturday.",
+          "fallback": false
+        },
+        {
           "name": "Bradbury Building",
           "area": "Downtown / Little Tokyo",
-          "priority": "Definite",
+          "priority": "Optional",
           "hours": "9 AM–5 PM regular; NYE unconfirmed",
-          "note": "",
+          "note": "Weather-adjusted plan; not scheduled.",
           "fallback": false
         },
         {
           "name": "Grand Central Market",
           "area": "Downtown / Little Tokyo",
-          "priority": "Definite",
+          "priority": "Optional",
           "hours": "8 AM–7 PM (holiday)",
-          "note": "",
+          "note": "Weather-adjusted plan; not scheduled.",
           "fallback": false
         },
         {
           "name": "Little Tokyo",
           "area": "Downtown / Little Tokyo",
-          "priority": "Definite",
+          "priority": "Optional",
           "hours": "Public exterior / street; daylight recommended; no fixed venue hours",
-          "note": "",
+          "note": "Weather-adjusted plan; not scheduled.",
           "fallback": false
         },
         {
           "name": "Japanese Village Plaza",
           "area": "Downtown / Little Tokyo",
-          "priority": "Definite",
+          "priority": "Optional",
           "hours": "Individual tenant hours; no common schedule",
-          "note": "",
+          "note": "Weather-adjusted plan; not scheduled.",
           "fallback": false
         },
         {
           "name": "Square Enix merchandise shop",
           "area": "Downtown / Little Tokyo",
-          "priority": "Definite",
+          "priority": "Optional",
           "hours": "11:30 AM–4 PM (holiday)",
-          "note": "Closes at 4:00 PM on New Year’s Eve; prioritize if running late. Shop only.",
+          "note": "Optional return only if Marty wants to go and travel is safe. NYE 11:30 AM–4 PM; can manually add to itinerary.",
           "fallback": false
         },
         {
           "name": "Gaming and collectible shops",
           "area": "Downtown / Little Tokyo",
-          "priority": "Definite",
+          "priority": "Optional",
           "hours": "Varies by selected business; see restaurant options or individual shop",
-          "note": "",
+          "note": "Weather-adjusted plan; not scheduled.",
           "fallback": false
         },
         {
@@ -1054,7 +1260,7 @@ window.TRIP = {
           "area": "Downtown / Little Tokyo",
           "priority": "Optional",
           "hours": "6:45 AM–10 PM regular",
-          "note": "Ride uphill from Hill Street; walking alternative.",
+          "note": "Ride uphill from Hill Street; walking alternative. Weather-adjusted plan; not scheduled.",
           "fallback": false
         },
         {
@@ -1062,7 +1268,7 @@ window.TRIP = {
           "area": "Downtown / Little Tokyo",
           "priority": "Optional",
           "hours": "10 AM–11 PM regular; holiday TBD",
-          "note": "",
+          "note": "Weather-adjusted plan; not scheduled.",
           "fallback": false
         },
         {
@@ -1070,7 +1276,7 @@ window.TRIP = {
           "area": "Downtown / Little Tokyo",
           "priority": "Optional",
           "hours": "5 PM–2 AM regular; holiday TBD",
-          "note": "",
+          "note": "Weather-adjusted plan; not scheduled.",
           "fallback": false
         },
         {
@@ -1078,23 +1284,23 @@ window.TRIP = {
           "area": "Downtown / Little Tokyo",
           "priority": "Optional",
           "hours": "3 PM–midnight; pub 11 AM–3 PM; NYE unconfirmed",
-          "note": "",
+          "note": "Weather-adjusted plan; not scheduled.",
           "fallback": false
         },
         {
           "name": "Disney Concert Hall exterior",
           "area": "Downtown / Little Tokyo",
-          "priority": "Definite",
+          "priority": "Optional",
           "hours": "Public exterior / street; daylight recommended; no fixed venue hours",
-          "note": "",
+          "note": "Weather-adjusted plan; not scheduled.",
           "fallback": false
         },
         {
           "name": "Millennium Biltmore",
           "area": "Downtown / Little Tokyo",
-          "priority": "Definite",
+          "priority": "Optional",
           "hours": "Public lobby access subject to hotel policy",
-          "note": "506 S Grand Ave; Ghostbusters filming location",
+          "note": "506 S Grand Ave; Ghostbusters filming location Weather-adjusted plan; not scheduled.",
           "fallback": false
         },
         {
@@ -1102,23 +1308,23 @@ window.TRIP = {
           "area": "Downtown / Little Tokyo",
           "priority": "Optional",
           "hours": "Lobby access subject to hotel policy",
-          "note": "404 S Figueroa St; optional lobby only",
+          "note": "404 S Figueroa St; optional lobby only Weather-adjusted plan; not scheduled.",
           "fallback": false
         },
         {
           "name": "Olvera Street",
           "area": "Downtown / Little Tokyo",
-          "priority": "Definite",
+          "priority": "Optional",
           "hours": "Individual vendor hours vary; NYE hours not confirmed",
-          "note": "Historic marketplace across from Union Station",
+          "note": "Historic marketplace across from Union Station Weather-adjusted plan; not scheduled.",
           "fallback": false
         },
         {
           "name": "Union Station",
           "area": "Downtown / Little Tokyo",
-          "priority": "Definite",
+          "priority": "Optional",
           "hours": "Station access; public areas only",
-          "note": "800 N Alameda St; Blade Runner filming location",
+          "note": "800 N Alameda St; Blade Runner filming location Weather-adjusted plan; not scheduled.",
           "fallback": false
         }
       ],
@@ -1406,13 +1612,83 @@ window.TRIP = {
           "general": false,
           "note": "208 E 8th St. Try a chivichanga. Slight detour south of route."
         }
+      ],
+      "supersededEvents": [
+        {
+          "id": "a17",
+          "start": "9:45 AM",
+          "end": "10:00 AM",
+          "title": "Walk to Hollywood/Vine Metro",
+          "type": "Walk",
+          "note": "",
+          "maps": [
+            "Hollywood/Vine Metro Station"
+          ],
+          "route": null
+        },
+        {
+          "id": "a27",
+          "start": "10:00 AM",
+          "end": "10:45 AM",
+          "title": "Metro to Pershing Square",
+          "type": "Transit",
+          "note": "Downtown walking route: approximately 2.8 miles / 66 min, excluding stops (Google Maps).",
+          "maps": [
+            "Pershing Square Metro Station"
+          ],
+          "route": {
+            "mode": "Metro",
+            "instruction": "Walk to Hollywood/Vine. Take Metro B Line toward Union Station; exit at Pershing Square (500 S Hill St) toward 5th Street, then walk to the Biltmore.",
+            "eta": "35–45 min",
+            "cost": "$3.50"
+          }
+        },
+        {
+          "id": "a-new-gcm-walk",
+          "start": "11:10 AM",
+          "end": "11:20 AM",
+          "title": "Walk to Grand Central Market",
+          "type": "Walk",
+          "note": "",
+          "maps": [
+            "Grand Central Market"
+          ],
+          "route": null
+        },
+        {
+          "id": "a33",
+          "start": "1:10 PM",
+          "end": "1:35 PM",
+          "title": "Walk to Square Enix / Little Tokyo",
+          "type": "Walk",
+          "note": "",
+          "maps": [
+            "Square Enix Little Tokyo Los Angeles"
+          ],
+          "route": null
+        },
+        {
+          "id": "a40",
+          "start": "5:45 PM",
+          "end": "6:45 PM",
+          "title": "Metro to Hollywood",
+          "type": "Transit",
+          "note": "",
+          "maps": [],
+          "route": {
+            "mode": "Metro",
+            "instruction": "Walk to Union Station. Take Metro B Line toward North Hollywood; exit Hollywood/Vine and walk.",
+            "eta": "45–60 min",
+            "cost": "$3.50"
+          }
+        }
       ]
     },
     {
       "date": "2027-01-01",
       "label": "Day 4",
-      "title": "Museum Row",
-      "area": "Miracle Mile",
+      "title": "Academy Museum",
+      "area": "Museum Row",
       "events": [
         {
           "id": "a42",
@@ -1427,73 +1703,37 @@ window.TRIP = {
         {
           "id": "a43",
           "start": "8:30 AM",
-          "end": "10:00 AM",
+          "end": "10:45 AM",
           "title": "Relaxed morning / coffee",
           "type": "Flexible",
-          "note": "Enjoy a relaxed morning in Hollywood before heading to Museum Row.",
+          "note": "Relax at hotel; check flood warnings, roads and museum closure announcements before leaving.",
           "maps": [],
           "route": null
         },
         {
           "id": "a44",
-          "start": "10:00 AM",
-          "end": "10:45 AM",
-          "title": "Ride directly to Museum Row",
+          "start": "10:45 AM",
+          "end": "12:00 PM",
+          "title": "Waymo directly to Academy Museum",
           "type": "Rideshare",
-          "note": "Drop near Academy Museum / Urban Light.",
+          "note": "Museum opens at noon. Travel only if safe; allow extra time for rain and delays.",
           "maps": [
             "Academy Museum of Motion Pictures"
           ],
           "route": {
-            "mode": "Rideshare",
-            "instruction": "Direct to Museum Row / Academy Museum; drop near Roddenberry Lane via Fairfax. Confirm pickup and drop-off in rideshare app.",
-            "eta": "up to 45 min",
-            "cost": "$15–$25"
+            "mode": "Waymo",
+            "instruction": "Direct to Academy Museum; confirm drop-off and conditions.",
+            "eta": "up to 75 min",
+            "cost": ""
           }
         },
         {
-          "id": "a45",
-          "start": "10:45 AM",
-          "end": "11:05 AM",
-          "title": "Urban Light / LACMA exterior",
-          "type": "Optional",
-          "note": "Outdoor sightseeing near the Academy Museum; weather permitting.",
-          "maps": [
-            "Urban Light LACMA"
-          ],
-          "route": null
-        },
-        {
-          "id": "a46",
-          "start": "11:05 AM",
-          "end": "11:35 AM",
-          "title": "La Brea Tar Pits outdoor grounds",
-          "type": "Optional",
-          "note": "Alternatively, choose Farmers Market / The Grove if open; allow walking time.",
-          "maps": [
-            "La Brea Tar Pits"
-          ],
-          "route": null
-        },
-        {
-          "id": "a47",
-          "start": "11:35 AM",
-          "end": "11:45 AM",
-          "title": "Walk to Academy Museum",
-          "type": "Walk",
-          "note": "Arrive by 11:45 AM for noon admission.",
-          "maps": [
-            "Academy Museum of Motion Pictures"
-          ],
-          "route": null
-        },
-        {
           "id": "a48",
-          "start": "11:45 AM",
+          "start": "12:00 PM",
           "end": "12:30 PM",
           "title": "Arrival buffer / admission",
           "type": "Booked",
-          "note": "Timed admission noon–6 PM.",
+          "note": "Museum opens at noon on New Year’s Day. Admission and workshop buffer.",
           "maps": [
             "Academy Museum of Motion Pictures"
           ],
@@ -1537,15 +1777,15 @@ window.TRIP = {
           "id": "a52",
           "start": "5:00 PM",
           "end": "5:35 PM",
-          "title": "Return to Hollywood",
+          "title": "Waymo back to Hollywood",
           "type": "Rideshare",
           "note": "",
           "maps": [],
           "route": {
-            "mode": "Rideshare",
-            "instruction": "Pickup near Roddenberry Lane; verify curb location in rideshare app.",
-            "eta": "25–35 min",
-            "cost": "$15–$25"
+            "mode": "Waymo",
+            "instruction": "Pickup near Roddenberry Lane; verify curb location in Waymo.",
+            "eta": "Allow extra time in rain.",
+            "cost": ""
           }
         },
         {
@@ -1581,7 +1821,7 @@ window.TRIP = {
           "area": "Museum Row",
           "priority": "Optional",
           "hours": "6 AM–10 PM park; select areas open, museum closed",
-          "note": "",
+          "note": "Deferred due to weather; not scheduled.",
           "fallback": false
         },
         {
@@ -1589,7 +1829,7 @@ window.TRIP = {
           "area": "Museum Row",
           "priority": "Optional",
           "hours": "24 hours; illuminated dusk–dawn",
-          "note": "",
+          "note": "Deferred due to weather; not scheduled.",
           "fallback": false
         },
         {
@@ -1613,7 +1853,7 @@ window.TRIP = {
           "area": "Museum Row",
           "priority": "Optional",
           "hours": "Park 6 AM–10 PM; gate access varies",
-          "note": "",
+          "note": "Deferred due to weather; not scheduled.",
           "fallback": false
         },
         {
@@ -1835,13 +2075,53 @@ window.TRIP = {
           "fallback": false,
           "general": true
         }
+      ],
+      "deferred": [
+        {
+          "id": "a45",
+          "start": "10:45 AM",
+          "end": "11:05 AM",
+          "title": "Urban Light / LACMA exterior",
+          "type": "Optional",
+          "note": "Outdoor sightseeing near the Academy Museum; weather permitting. Deferred due to weather-related itinerary changes.",
+          "maps": [
+            "Urban Light LACMA"
+          ],
+          "route": null
+        },
+        {
+          "id": "a46",
+          "start": "11:05 AM",
+          "end": "11:35 AM",
+          "title": "La Brea Tar Pits outdoor grounds",
+          "type": "Optional",
+          "note": "Alternatively, choose Farmers Market / The Grove if open; allow walking time. Deferred due to weather-related itinerary changes.",
+          "maps": [
+            "La Brea Tar Pits"
+          ],
+          "route": null
+        }
+      ],
+      "supersededEvents": [
+        {
+          "id": "a47",
+          "start": "11:35 AM",
+          "end": "11:45 AM",
+          "title": "Walk to Academy Museum",
+          "type": "Walk",
+          "note": "Arrive by 11:45 AM for noon admission.",
+          "maps": [
+            "Academy Museum of Motion Pictures"
+          ],
+          "route": null
+        }
       ]
     },
     {
       "date": "2027-01-02",
       "label": "Day 5",
-      "title": "Warner Bros., Atomic Records & Hollywood Museum",
-      "area": "Burbank / Magnolia Park / Hollywood",
+      "title": "Warner Bros., Atomic Records & CityWalk",
+      "area": "Burbank / Magnolia Park / Universal City",
       "events": [
         {
           "id": "a54",
@@ -1857,17 +2137,17 @@ window.TRIP = {
           "id": "a55",
           "start": "7:45 AM",
           "end": "8:30 AM",
-          "title": "Hotel to Warner Bros.",
+          "title": "Uber to Warner Bros.",
           "type": "Rideshare",
           "note": "Target arrival 8:30 AM; Wonder Woman statue before or after tour.",
           "maps": [
             "Warner Bros Studio Tour Hollywood"
           ],
           "route": {
-            "mode": "Rideshare",
+            "mode": "Uber",
             "instruction": "Direct to Warner Bros. Studio Tour entrance; target arrival 8:30 AM.",
             "eta": "25–45 min",
-            "cost": "$15–$25"
+            "cost": ""
           }
         },
         {
@@ -1885,19 +2165,24 @@ window.TRIP = {
         {
           "id": "a57",
           "start": "12:00 PM",
-          "end": "12:35 PM",
-          "title": "Walk to Porto’s",
-          "type": "Walk",
-          "note": "Approx. 32 minutes walking; rideshare fallback if needed.",
+          "end": "12:20 PM",
+          "title": "Uber to Porto’s",
+          "type": "Rideshare",
+          "note": "Use Uber for longer transfers today.",
           "maps": [
             "Porto’s Bakery Burbank"
           ],
-          "route": null
+          "route": {
+            "mode": "Uber",
+            "instruction": "Direct to Porto’s Bakery, Burbank.",
+            "eta": "Allow 20 min including pickup.",
+            "cost": ""
+          }
         },
         {
           "id": "a58",
-          "start": "12:35 PM",
-          "end": "1:10 PM",
+          "start": "12:20 PM",
+          "end": "1:15 PM",
           "title": "Lunch at Porto’s",
           "type": "Meal",
           "note": "3614 W Magnolia Blvd; allow extra time for lines if needed.",
@@ -1908,54 +2193,59 @@ window.TRIP = {
         },
         {
           "id": "a59",
-          "start": "1:10 PM",
-          "end": "1:50 PM",
-          "title": "Walk to Atomic Records / browse",
+          "start": "1:15 PM",
+          "end": "2:15 PM",
+          "title": "Walk to Atomic Records / optional Magnolia Park browsing",
           "type": "Definite",
-          "note": "3-minute walk; 3812 W Magnolia Blvd; open 11 AM–5 PM. Other Magnolia shops optional only if time permits.",
+          "note": "Short walk from Porto’s; Atomic Records open 11 AM–5 PM. Other shops optional.",
           "maps": [
             "Atomic Records Burbank"
           ],
           "route": null
         },
         {
-          "id": "a61",
-          "start": "1:50 PM",
-          "end": "2:30 PM",
-          "title": "Rideshare to Hollywood Museum",
+          "id": "weather-sat-citywalk-ride",
+          "start": "2:15 PM",
+          "end": "2:45 PM",
+          "title": "Uber to Universal CityWalk",
           "type": "Rideshare",
-          "note": "Leave by 1:50 PM; aim for arrival at 2:30 PM. If running late, shorten browsing.",
+          "note": "Allow extra time for pickup and traffic.",
           "maps": [
-            "Hollywood Museum"
+            "Universal CityWalk Hollywood"
           ],
           "route": {
-            "mode": "Rideshare",
-            "instruction": "Pickup near Atomic Records; direct to Hollywood Museum, 1660 N Highland Ave. Aim for 2:30 PM arrival.",
-            "eta": "20–40 min",
-            "cost": "$15–$25"
+            "mode": "Uber",
+            "instruction": "Direct from Magnolia Park to Universal CityWalk.",
+            "eta": "up to 30 min",
+            "cost": ""
           }
         },
         {
-          "id": "a18",
-          "start": "2:30 PM",
-          "end": "5:00 PM",
-          "title": "Hollywood Museum",
+          "id": "weather-sat-citywalk",
+          "start": "2:45 PM",
+          "end": "5:30 PM",
+          "title": "Universal CityWalk",
           "type": "Definite",
-          "note": "Purchase admission onsite; regular Saturday 10 AM–5 PM. Allow 2.5 hours; verify holiday weekend hours.",
+          "note": "Shopping and entertainment; no theme park admission required. Individual venue hours vary.",
           "maps": [
-            "Hollywood Museum"
+            "Universal CityWalk Hollywood"
           ],
           "route": null
         },
         {
           "id": "a62",
-          "start": "5:00 PM",
-          "end": "6:00 PM",
-          "title": "Dinner / return to hotel",
+          "start": "5:30 PM",
+          "end": "",
+          "title": "Dinner / Uber back to hotel",
           "type": "Meal",
-          "note": "Flexible; Hollywood near hotel.",
+          "note": "Dinner at CityWalk or near hotel; Uber back to hotel.",
           "maps": [],
-          "route": null
+          "route": {
+            "mode": "Uber",
+            "instruction": "Return from Universal CityWalk to hotel.",
+            "eta": "Allow time for pickup and traffic.",
+            "cost": ""
+          }
         }
       ],
       "activities": [
@@ -2096,11 +2386,11 @@ window.TRIP = {
           "fallback": false
         },
         {
-          "name": "Hollywood Museum",
-          "area": "Hollywood",
+          "name": "Universal CityWalk",
+          "area": "Universal City",
           "priority": "Definite",
-          "hours": "Sat 10 AM–5 PM (regular); verify holiday weekend",
-          "note": "1660 N Highland Ave; $15 adult. Visit 2:30–5 PM; verify holiday weekend hours.",
+          "hours": "Afternoon / evening; check daily and individual venue hours",
+          "note": "Free admission; shopping, food and entertainment.",
           "fallback": false
         }
       ],
@@ -2286,6 +2576,25 @@ window.TRIP = {
           "fallback": false,
           "general": true
         }
+      ],
+      "supersededEvents": [
+        {
+          "id": "a61",
+          "start": "1:50 PM",
+          "end": "2:30 PM",
+          "title": "Rideshare to Hollywood Museum",
+          "type": "Rideshare",
+          "note": "Leave by 1:50 PM; aim for arrival at 2:30 PM. If running late, shorten browsing.",
+          "maps": [
+            "Hollywood Museum"
+          ],
+          "route": {
+            "mode": "Rideshare",
+            "instruction": "Pickup near Atomic Records; direct to Hollywood Museum, 1660 N Highland Ave. Aim for 2:30 PM arrival.",
+            "eta": "20–40 min",
+            "cost": "$15–$25"
+          }
+        }
       ]
     },
     {
@@ -2308,17 +2617,17 @@ window.TRIP = {
           "id": "a64",
           "start": "8:30 AM",
           "end": "9:30 AM",
-          "title": "Travel to Natural History Museum",
-          "type": "Metro",
-          "note": "B/E via 7th/Metro Center",
+          "title": "Waymo to Natural History Museum",
+          "type": "Rideshare",
+          "note": "Travel directly to Natural History Museum; preserve admission time.",
           "maps": [
             "Natural History Museum Los Angeles"
           ],
           "route": {
-            "mode": "Metro B + E Lines",
-            "instruction": "Metro B Line toward Union Station; transfer at 7th St/Metro Center to E Line toward Santa Monica. Exit Expo Park/USC and walk.",
-            "eta": "50–65 min",
-            "cost": "$3.50"
+            "mode": "Waymo",
+            "instruction": "Direct to Natural History Museum of Los Angeles County.",
+            "eta": "Allow up to 60 min",
+            "cost": ""
           }
         },
         {
@@ -2371,17 +2680,17 @@ window.TRIP = {
           "id": "a69",
           "start": "5:00 PM",
           "end": "6:15 PM",
-          "title": "Travel to Scum and Villainy",
-          "type": "Metro",
+          "title": "Waymo to Scum and Villainy",
+          "type": "Rideshare",
           "note": "Take the Metro directly to Scum and Villainy Cantina for dinner. Use rideshare if transit delays are excessive.",
           "maps": [
             "Scum and Villainy Cantina"
           ],
           "route": {
-            "mode": "Metro E + B Lines",
-            "instruction": "Walk to Expo Park/USC. Take Metro E Line toward Atlantic; transfer at 7th St/Metro Center to B Line toward North Hollywood. Exit Hollywood/Vine and walk.",
-            "eta": "55–75 min",
-            "cost": "$3.50"
+            "mode": "Waymo",
+            "instruction": "Direct to Scum and Villainy Cantina; allow time for traffic.",
+            "eta": "Allow up to 75 min",
+            "cost": ""
           }
         },
         {
@@ -2581,38 +2890,46 @@ window.TRIP = {
     {
       "date": "2027-01-04",
       "label": "Day 7",
-      "title": "Hollywood & Kimmel",
+      "title": "Hollywood shops & Kimmel",
       "area": "Hollywood",
       "events": [
         {
           "id": "a71",
           "start": "8:00 AM",
-          "end": "9:00 AM",
-          "title": "Breakfast",
+          "end": "10:45 AM",
+          "title": "Breakfast / relaxed morning",
           "type": "Meal",
           "note": "Hollywood; flexible",
           "maps": [],
           "route": null
         },
         {
-          "id": "a72",
-          "start": "9:00 AM",
-          "end": "12:00 PM",
-          "title": "Hollywood landmarks / Larry Edmunds",
-          "type": "Definite",
-          "note": "9 AM Walk of Fame / Egyptian exterior; TCL forecourt; Dolby entrance (after 10); optional Ovation; Larry Edmunds 11 AM–noon. Return toward Hollywood for lunch/prep.",
+          "id": "weather-mon-larry",
+          "start": "11:00 AM",
+          "end": "11:45 AM",
+          "title": "Larry Edmunds Bookshop",
+          "type": "Optional",
+          "note": "Tentative; opens at 11 AM.",
           "maps": [
-            "Hollywood Walk of Fame",
-            "Egyptian Theatre Hollywood",
-            "TCL Chinese Theatre",
-            "Dolby Theatre",
             "Larry Edmunds Bookshop"
           ],
           "route": null
         },
         {
+          "id": "weather-mon-amoeba",
+          "start": "11:45 AM",
+          "end": "12:30 PM",
+          "title": "Amoeba Music",
+          "type": "Optional",
+          "note": "Tentative return visit; opens at 11 AM.",
+          "maps": [
+            "Amoeba Music Hollywood"
+          ],
+          "route": null
+        },
+        {
           "id": "a73",
-          "start": "12:00 PM",
+          "start": "12:30 PM",
           "end": "1:00 PM",
           "title": "Lunch",
           "type": "Meal",
@@ -2634,17 +2951,17 @@ window.TRIP = {
           "id": "a75",
           "start": "2:00 PM",
           "end": "2:30 PM",
-          "title": "Walk to El Capitan Esplanade",
+          "title": "Depart for El Capitan Esplanade",
           "type": "Walk",
-          "note": "6824 Hollywood Blvd, between Ghirardelli and Cafe Bravo Express; arrive 2:30 PM. Wait outside until verified.",
+          "note": "Waymo if rain; short walk if weather permits. Arrive by 2:30 PM.",
           "maps": [
             "El Capitan Esplanade 6824 Hollywood Blvd"
           ],
           "route": {
-            "mode": "Walk",
-            "instruction": "Walk to the El Capitan Esplanade between Ghirardelli and Cafe Bravo Express; depart by 2 PM.",
-            "eta": "up to 30 min",
-            "cost": "$0"
+            "mode": "Waymo",
+            "instruction": "Depart by 2 PM; drop near 6824 Hollywood Blvd or walk if conditions permit.",
+            "eta": "Allow up to 30 min",
+            "cost": ""
           }
         },
         {
@@ -2677,39 +2994,47 @@ window.TRIP = {
           "end": "7:30 PM",
           "title": "Dinner / pack",
           "type": "Meal",
-          "note": "Have dinner after the Jimmy Kimmel taping, then return to the hotel to pack for tomorrow’s departure.",
+          "note": "Dinner after taping; return to hotel to pack. Waymo if rain; walk only as weather permits.",
           "maps": [],
           "route": {
-            "mode": "Walk",
-            "instruction": "Walking time varies depending on dinner location.",
+            "mode": "Waymo",
+            "instruction": "Return to hotel after dinner; walk if weather permits.",
             "eta": "",
-            "cost": "$0"
+            "cost": ""
           }
         }
       ],
       "activities": [
         {
+          "name": "Amoeba Music",
+          "area": "Hollywood",
+          "priority": "Optional",
+          "hours": "11 AM–8 PM regular",
+          "note": "Tentative return visit; original arrival-day record is unchanged.",
+          "fallback": false
+        },
+        {
           "name": "Larry Edmunds Bookshop",
           "area": "Hollywood",
-          "priority": "Definite",
+          "priority": "Optional",
           "hours": "11 AM–6 PM",
-          "note": "",
+          "note": "Tentative, opens 11 AM.",
           "fallback": false
         },
         {
           "name": "Walk of Fame",
           "area": "Hollywood",
-          "priority": "Definite",
+          "priority": "Optional",
           "hours": "Public exterior / street; daylight recommended; no fixed venue hours",
-          "note": "",
+          "note": "Already seen during earlier days; not scheduled.",
           "fallback": false
         },
         {
           "name": "TCL Chinese Theatre forecourt",
           "area": "Hollywood",
-          "priority": "Definite",
+          "priority": "Optional",
           "hours": "Public exterior / street; daylight recommended; no fixed venue hours",
-          "note": "",
+          "note": "Already seen during earlier days; not scheduled.",
           "fallback": false
         },
         {
@@ -2717,7 +3042,7 @@ window.TRIP = {
           "area": "Hollywood",
           "priority": "Optional",
           "hours": "Public exterior / street; daylight recommended; no fixed venue hours",
-          "note": "",
+          "note": "Already seen during earlier days; not scheduled.",
           "fallback": false
         },
         {
@@ -2725,7 +3050,7 @@ window.TRIP = {
           "area": "Hollywood",
           "priority": "Optional",
           "hours": "10 AM–8 PM (shopping center); box office 10 AM–5 PM",
-          "note": "",
+          "note": "Already seen during earlier days; not scheduled.",
           "fallback": false
         },
         {
@@ -2733,7 +3058,7 @@ window.TRIP = {
           "area": "Hollywood",
           "priority": "Optional",
           "hours": "10 AM–8 PM",
-          "note": "",
+          "note": "Already seen during earlier days; not scheduled.",
           "fallback": false
         },
         {
@@ -3163,6 +3488,24 @@ window.TRIP = {
           "fallback": true,
           "general": false,
           "note": "Separate from Culver City location. Future visit only."
+        }
+      ],
+      "supersededEvents": [
+        {
+          "id": "a72",
+          "start": "9:00 AM",
+          "end": "12:00 PM",
+          "title": "Hollywood landmarks / Larry Edmunds",
+          "type": "Definite",
+          "note": "9 AM Walk of Fame / Egyptian exterior; TCL forecourt; Dolby entrance (after 10); optional Ovation; Larry Edmunds 11 AM–noon. Return toward Hollywood for lunch/prep.",
+          "maps": [
+            "Hollywood Walk of Fame",
+            "Egyptian Theatre Hollywood",
+            "TCL Chinese Theatre",
+            "Dolby Theatre",
+            "Larry Edmunds Bookshop"
+          ],
+          "route": null
         }
       ]
     },

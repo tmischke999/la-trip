@@ -561,6 +561,22 @@ if (typeof window !== 'undefined') (() => {
       add.id='add-activity';bar.append(add);out.append(bar);
     }
     execution.eventsForDay(d).forEach(e=>out.append(eventRow(e)));
+    if(d.deferred?.length){
+      const group=el('details','weather-deferred');
+      group.append(el('summary','','Deferred due to weather ('+d.deferred.length+')'));
+      const body=el('div','weather-deferred-body');
+      body.append(el('p','note','These stops are not part of today’s progress total. Add any desired stop manually on another day.'));
+      for(const e of d.deferred){
+        const item=el('article','weather-deferred-item');
+        item.append(el('h3','',e.title));
+        if(e.note)item.append(el('p','note',e.note));
+        const status=execution.getStatus(e.id);
+        if(status!=='pending')item.append(el('p','note','Previously marked: '+status));
+        for(const m of e.maps||[])item.append(link(m,'Los Angeles County CA','Map: '+m));
+        body.append(item);
+      }
+      group.append(body);out.append(group);
+    }
     return out;
   }
   function place(p,food=false){

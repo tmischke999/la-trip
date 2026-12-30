@@ -164,8 +164,8 @@ test('UI optional place prefills content, adds once, and the place card links to
   assert.equal(addedRows(app).length,1);
 });
 test('UI recognizes already scheduled optional stops without creating duplicate cards',()=>{
-  const app=browser(new MemoryStorage(),'#day-4');app.id('tab-places').click();
-  const p=findPlace(app,'Urban Light');
+  const app=browser(new MemoryStorage(),'#day-7');app.id('tab-places').click();
+  const p=findPlace(app,'Larry Edmunds Bookshop');
   assert.equal(p.querySelector('.place-add').textContent,'In itinerary');
   p.querySelector('.place-add').click();assert.equal(addedRows(app).length,0);
   assert.equal(app.id('tab-plan').getAttribute('aria-selected'),'true');
